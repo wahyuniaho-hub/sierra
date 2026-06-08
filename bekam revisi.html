@@ -1,0 +1,2204 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bekam University – Pelatihan Terapi Bekam dan Refleksi</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green-dark: #1a4731;
+  --green-mid: #2d6a4f;
+  --green-main: #3a7d5a;
+  --green-light: #52b788;
+  --green-pale: #d8f3dc;
+  --gold: #c9a84c;
+  --gold-light: #f0d080;
+  --white: #ffffff;
+  --off-white: #f8faf9;
+  --gray-100: #f1f5f2;
+  --gray-200: #e2ece6;
+  --gray-400: #8faa98;
+  --gray-600: #4a6358;
+  --gray-800: #1e2e26;
+  --shadow-sm: 0 2px 12px rgba(26,71,49,0.08);
+  --shadow-md: 0 6px 30px rgba(26,71,49,0.14);
+  --shadow-lg: 0 16px 60px rgba(26,71,49,0.18);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --font-display: 'Playfair Display', serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-body); background: var(--off-white); color: var(--gray-800); overflow-x: hidden; }
+
+/* ── SIDEBAR ── */
+.sidebar {
+  position: fixed; left: 0; top: 0; height: 100vh; width: 240px;
+  background: linear-gradient(180deg, var(--green-dark) 0%, #0f2d1e 100%);
+  display: flex; flex-direction: column; z-index: 1000;
+  box-shadow: 4px 0 24px rgba(0,0,0,0.25);
+  transition: transform .35s cubic-bezier(.4,0,.2,1);
+}
+.sidebar-logo {
+  padding: 28px 24px 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  display: flex; align-items: center; gap: 12px;
+}
+.sidebar-logo .logo-circle {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--green-light);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; font-weight: 900; color: var(--green-dark);
+  font-family: var(--font-display); flex-shrink: 0;
+}
+.sidebar-logo .logo-text { font-size: 12px; color: rgba(255,255,255,0.9); line-height: 1.3; }
+.sidebar-logo .logo-text strong { display: block; font-size: 14px; font-weight: 700; color: #fff; }
+.sidebar-user {
+  padding: 18px 24px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.sidebar-user small { font-size: 11px; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: .08em; }
+.sidebar-user p { font-size: 14px; color: var(--gold-light); font-weight: 600; margin-top: 2px; }
+.sidebar-search {
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.sidebar-search input {
+  width: 100%; padding: 8px 14px 8px 36px;
+  border-radius: 8px; border: none; outline: none;
+  background: rgba(255,255,255,0.08); color: #fff;
+  font-size: 13px; font-family: var(--font-body);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='rgba(255,255,255,0.4)' stroke-width='2' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.35-4.35'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: 12px center;
+}
+.sidebar-search input::placeholder { color: rgba(255,255,255,0.35); }
+nav.sidebar-nav { flex: 1; padding: 8px 0; overflow-y: auto; }
+.nav-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 11px 24px; cursor: pointer;
+  color: rgba(255,255,255,0.65); font-size: 14px; font-weight: 500;
+  transition: all .2s; border-left: 3px solid transparent;
+  text-decoration: none;
+}
+.nav-item:hover { color: #fff; background: rgba(255,255,255,0.06); }
+.nav-item.active {
+  color: #fff; background: rgba(82,183,136,0.18);
+  border-left-color: var(--green-light); font-weight: 600;
+}
+.nav-item .nav-icon { font-size: 17px; width: 20px; text-align: center; }
+.sidebar-footer {
+  padding: 16px; border-top: 1px solid rgba(255,255,255,0.08);
+  display: flex; gap: 8px;
+}
+.sidebar-footer a {
+  display: flex; align-items: center; gap: 8px;
+  padding: 9px 14px; border-radius: 8px;
+  color: rgba(255,255,255,0.55); font-size: 13px; cursor: pointer;
+  transition: all .2s; text-decoration: none; width: 100%;
+}
+.sidebar-footer a:hover { background: rgba(255,255,255,0.08); color: #fff; }
+
+/* ── MAIN ── */
+.main-content {
+  margin-left: 240px;
+  min-height: 100vh;
+  background: var(--off-white);
+}
+
+/* ── TOP BAR ── */
+.topbar {
+  background: #fff; border-bottom: 1px solid var(--gray-200);
+  padding: 0 32px; height: 64px;
+  display: flex; align-items: center; justify-content: space-between;
+  position: sticky; top: 0; z-index: 100;
+  box-shadow: var(--shadow-sm);
+}
+.topbar-search {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--gray-100); border-radius: 10px;
+  padding: 0 16px; width: 340px; height: 40px;
+}
+.topbar-search input {
+  border: none; background: transparent; outline: none;
+  font-size: 14px; font-family: var(--font-body); flex: 1; color: var(--gray-800);
+}
+.topbar-search input::placeholder { color: var(--gray-400); }
+.topbar-right { display: flex; align-items: center; gap: 16px; }
+.btn-icon {
+  width: 38px; height: 38px; border-radius: 10px;
+  background: var(--gray-100); border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; transition: background .2s; color: var(--gray-600);
+}
+.btn-icon:hover { background: var(--gray-200); }
+.avatar {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: var(--green-main); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 14px; cursor: pointer;
+  border: 2px solid var(--green-light);
+}
+
+/* ── PAGE SECTIONS ── */
+.page { display: none; padding: 32px; animation: fadeUp .35s ease; }
+.page.active { display: block; }
+@keyframes fadeUp { from { opacity:0; transform:translateY(12px);} to { opacity:1; transform:translateY(0);} }
+
+/* ── DASHBOARD ── */
+.dashboard-greeting h1 {
+  font-family: var(--font-display); font-size: 28px; color: var(--green-dark);
+  margin-bottom: 4px;
+}
+.dashboard-greeting p { color: var(--gray-600); font-size: 15px; }
+
+.stats-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+  margin: 28px 0;
+}
+.stat-card {
+  background: #fff; border-radius: var(--radius); padding: 22px;
+  display: flex; flex-direction: column; gap: 10px;
+  box-shadow: var(--shadow-sm); border: 1px solid var(--gray-200);
+  transition: transform .2s, box-shadow .2s; cursor: pointer;
+}
+.stat-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.stat-icon { font-size: 28px; }
+.stat-label { font-size: 12px; color: var(--gray-400); font-weight: 500; text-transform: uppercase; letter-spacing: .06em; }
+.stat-val { font-size: 26px; font-weight: 800; color: var(--green-dark); font-family: var(--font-display); }
+.stat-sub { font-size: 12px; color: var(--gray-400); }
+
+.progress-card {
+  background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-mid) 100%);
+  border-radius: var(--radius); padding: 28px 32px; margin-bottom: 28px;
+  color: #fff; display: flex; align-items: center; gap: 32px;
+  box-shadow: var(--shadow-md);
+}
+.progress-info { flex: 1; }
+.progress-info h3 { font-size: 16px; opacity: .8; margin-bottom: 6px; }
+.progress-pct { font-size: 52px; font-weight: 900; font-family: var(--font-display); line-height: 1; color: var(--gold-light); }
+.progress-info p { font-size: 13px; opacity: .7; margin-top: 8px; }
+.progress-bar-wrap { flex: 2; }
+.progress-bar-wrap label { font-size: 13px; opacity: .7; margin-bottom: 8px; display: block; }
+.prog-track { background: rgba(255,255,255,0.2); border-radius: 99px; height: 12px; overflow: hidden; }
+.prog-fill { height: 100%; background: var(--gold-light); border-radius: 99px; transition: width 1.2s cubic-bezier(.4,0,.2,1); }
+.progress-emoji { font-size: 64px; }
+
+.section-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 18px; margin-top: 8px;
+}
+.section-header h2 { font-size: 18px; font-weight: 700; color: var(--green-dark); }
+.btn-link { background: none; border: none; color: var(--green-main); font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: underline; font-family: var(--font-body); }
+
+.materi-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+}
+.materi-card {
+  background: #fff; border-radius: var(--radius); overflow: hidden;
+  box-shadow: var(--shadow-sm); border: 1px solid var(--gray-200);
+  transition: transform .2s, box-shadow .2s; cursor: pointer;
+}
+.materi-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+.materi-thumb {
+  height: 100px; display: flex; align-items: center; justify-content: center;
+  font-size: 40px; position: relative; overflow: hidden;
+}
+.materi-thumb-1 { background: linear-gradient(135deg, #d8f3dc, #95d5b2); }
+.materi-thumb-2 { background: linear-gradient(135deg, #caf0f8, #90e0ef); }
+.materi-thumb-3 { background: linear-gradient(135deg, #ffddd2, #ffb4a2); }
+.materi-thumb-4 { background: linear-gradient(135deg, #f8f0d8, #e9c46a); }
+.materi-info { padding: 14px; }
+.materi-info h4 { font-size: 13px; font-weight: 700; color: var(--green-dark); margin-bottom: 4px; line-height: 1.4; }
+.materi-info small { font-size: 11px; color: var(--gray-400); }
+
+/* ── VIDEO PAGE ── */
+.video-layout { display: grid; grid-template-columns: 1fr 300px; gap: 24px; }
+.video-player-wrap {
+  background: #111; border-radius: var(--radius); overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+.video-placeholder {
+  aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #0f2d1e 0%, #1a4731 50%, #2d6a4f 100%);
+  position: relative; cursor: pointer;
+}
+.play-btn {
+  width: 72px; height: 72px; border-radius: 50%;
+  background: rgba(255,255,255,0.15); backdrop-filter: blur(8px);
+  border: 2px solid rgba(255,255,255,0.4);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px; color: #fff; transition: all .2s;
+  cursor: pointer;
+}
+.play-btn:hover { background: rgba(255,255,255,0.25); transform: scale(1.1); }
+.video-controls {
+  background: #1a1a1a; padding: 14px 18px;
+  display: flex; align-items: center; gap: 14px;
+}
+.ctrl-btn { background: none; border: none; color: #fff; font-size: 18px; cursor: pointer; }
+.time-display { color: rgba(255,255,255,0.6); font-size: 13px; }
+.progress-thin { flex: 1; height: 4px; background: rgba(255,255,255,0.2); border-radius: 99px; cursor: pointer; }
+.progress-thin-fill { height: 100%; width: 35%; background: var(--green-light); border-radius: 99px; }
+.vol-icon { color: rgba(255,255,255,0.6); font-size: 16px; }
+
+.video-meta { padding: 20px; }
+.video-meta h2 { font-size: 18px; font-weight: 700; color: var(--green-dark); margin-bottom: 8px; }
+.video-tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--gray-200); margin-bottom: 16px; }
+.vtab { padding: 10px 18px; border: none; background: none; font-family: var(--font-body); font-size: 14px; color: var(--gray-400); cursor: pointer; border-bottom: 2px solid transparent; transition: all .2s; }
+.vtab.active { color: var(--green-main); border-bottom-color: var(--green-main); font-weight: 600; }
+.video-desc { font-size: 14px; color: var(--gray-600); line-height: 1.7; }
+.dl-btn {
+  margin-top: 16px; display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 20px; border-radius: 8px;
+  border: 1.5px solid var(--green-main); color: var(--green-main);
+  font-size: 13px; font-weight: 600; cursor: pointer; background: none;
+  font-family: var(--font-body); transition: all .2s;
+}
+.dl-btn:hover { background: var(--green-main); color: #fff; }
+
+.video-playlist { background: #fff; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); border: 1px solid var(--gray-200); }
+.playlist-header { padding: 16px 20px; border-bottom: 1px solid var(--gray-200); font-weight: 700; font-size: 14px; color: var(--green-dark); }
+.playlist-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 18px; cursor: pointer; transition: background .2s;
+  border-bottom: 1px solid var(--gray-100);
+}
+.playlist-item:hover { background: var(--gray-100); }
+.playlist-item.active { background: var(--green-pale); }
+.playlist-num { font-size: 13px; color: var(--gray-400); width: 18px; text-align: center; }
+.playlist-title { flex: 1; font-size: 13px; font-weight: 500; color: var(--gray-800); line-height: 1.4; }
+.playlist-dur { font-size: 12px; color: var(--gray-400); }
+.playlist-check { font-size: 16px; color: var(--green-main); }
+
+/* ── MODUL PAGE ── */
+.modul-layout { display: grid; grid-template-columns: 280px 1fr; gap: 24px; }
+.modul-sidebar { background: #fff; border-radius: var(--radius); border: 1px solid var(--gray-200); overflow: hidden; box-shadow: var(--shadow-sm); height: fit-content; }
+.modul-sidebar-header { background: var(--green-dark); padding: 20px; color: #fff; }
+.modul-sidebar-header h3 { font-size: 15px; font-weight: 700; }
+.modul-sidebar-header p { font-size: 12px; opacity: .7; margin-top: 4px; }
+.modul-list-item {
+  padding: 14px 18px; display: flex; align-items: center; gap: 12px;
+  cursor: pointer; transition: background .2s; border-bottom: 1px solid var(--gray-100);
+}
+.modul-list-item:hover { background: var(--gray-100); }
+.modul-list-item.active { background: var(--green-pale); border-left: 3px solid var(--green-main); }
+.modul-num { width: 26px; height: 26px; border-radius: 50%; background: var(--gray-200); font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; color: var(--gray-600); flex-shrink: 0; }
+.modul-list-item.active .modul-num { background: var(--green-main); color: #fff; }
+.modul-title-sm { font-size: 13px; font-weight: 500; color: var(--gray-800); line-height: 1.4; }
+.modul-page-info { font-size: 11px; color: var(--gray-400); margin-top: 2px; }
+
+.modul-content { background: #fff; border-radius: var(--radius); border: 1px solid var(--gray-200); box-shadow: var(--shadow-sm); overflow: hidden; }
+.modul-content-header { background: linear-gradient(135deg, var(--green-dark), var(--green-mid)); padding: 24px 32px; color: #fff; }
+.modul-content-header .bab-label { font-size: 12px; opacity: .7; text-transform: uppercase; letter-spacing: .1em; margin-bottom: 4px; }
+.modul-content-header h2 { font-size: 22px; font-family: var(--font-display); }
+.modul-body { padding: 32px; }
+.modul-intro { font-size: 15px; color: var(--gray-600); line-height: 1.8; margin-bottom: 24px; background: var(--green-pale); padding: 18px 22px; border-radius: var(--radius-sm); border-left: 4px solid var(--green-main); }
+.modul-section-title { font-size: 17px; font-weight: 700; color: var(--green-dark); margin: 24px 0 12px; display: flex; align-items: center; gap: 10px; }
+.modul-section-title::before { content: ''; width: 4px; height: 20px; background: var(--green-light); border-radius: 99px; display: block; }
+.alat-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 14px; margin-bottom: 20px; }
+.alat-item { background: var(--gray-100); border-radius: var(--radius-sm); padding: 16px; display: flex; align-items: center; gap: 12px; }
+.alat-icon { font-size: 28px; }
+.alat-name { font-size: 14px; font-weight: 600; color: var(--green-dark); }
+.alat-desc { font-size: 12px; color: var(--gray-600); margin-top: 2px; }
+.info-box { background: #fff7e6; border: 1px solid var(--gold); border-radius: var(--radius-sm); padding: 16px 20px; margin-top: 20px; display: flex; gap: 12px; }
+.info-box-icon { font-size: 20px; flex-shrink: 0; }
+.info-box p { font-size: 13px; color: #7a5c00; line-height: 1.6; }
+.modul-nav { padding: 20px 32px; border-top: 1px solid var(--gray-200); display: flex; align-items: center; justify-content: space-between; }
+.modul-nav-info { font-size: 13px; color: var(--gray-400); }
+.btn-nav { display: flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: var(--font-body); transition: all .2s; }
+.btn-nav-ghost { background: none; border: 1.5px solid var(--gray-200); color: var(--gray-600); }
+.btn-nav-ghost:hover { border-color: var(--green-main); color: var(--green-main); }
+.btn-nav-solid { background: var(--green-main); border: 1.5px solid var(--green-main); color: #fff; }
+.btn-nav-solid:hover { background: var(--green-dark); }
+
+/* ── KUIS PAGE ── */
+.kuis-wrap { max-width: 700px; margin: 0 auto; }
+.kuis-header { background: var(--green-dark); border-radius: var(--radius) var(--radius) 0 0; padding: 20px 28px; color: #fff; display: flex; align-items: center; justify-content: space-between; }
+.kuis-header h2 { font-size: 18px; font-weight: 700; }
+.kuis-badge { background: rgba(255,255,255,0.15); border-radius: 99px; padding: 5px 14px; font-size: 13px; }
+.kuis-body { background: #fff; border-radius: 0 0 var(--radius) var(--radius); border: 1px solid var(--gray-200); border-top: none; padding: 32px; box-shadow: var(--shadow-md); }
+.kuis-progress-bar { height: 6px; background: var(--gray-200); border-radius: 99px; margin-bottom: 28px; overflow: hidden; }
+.kuis-progress-fill { height: 100%; background: var(--green-light); border-radius: 99px; transition: width .5s; }
+.kuis-question { font-size: 17px; font-weight: 600; color: var(--green-dark); margin-bottom: 24px; line-height: 1.6; }
+.kuis-options { display: flex; flex-direction: column; gap: 12px; }
+.kuis-opt {
+  display: flex; align-items: center; gap: 16px;
+  padding: 16px 20px; border-radius: var(--radius-sm);
+  border: 2px solid var(--gray-200); cursor: pointer;
+  transition: all .2s; font-size: 15px; color: var(--gray-800);
+  background: #fff;
+}
+.kuis-opt:hover { border-color: var(--green-light); background: var(--green-pale); }
+.kuis-opt.selected { border-color: var(--green-main); background: var(--green-pale); }
+.kuis-opt.correct { border-color: #22c55e; background: #f0fdf4; color: #15803d; }
+.kuis-opt.wrong { border-color: #ef4444; background: #fef2f2; color: #b91c1c; }
+.opt-circle {
+  width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--gray-300);
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  font-size: 12px;
+}
+.kuis-opt.selected .opt-circle { background: var(--green-main); border-color: var(--green-main); color: #fff; }
+.kuis-opt.correct .opt-circle { background: #22c55e; border-color: #22c55e; color: #fff; }
+.feedback-box { margin-top: 20px; padding: 16px 20px; border-radius: var(--radius-sm); display: none; }
+.feedback-box.show { display: flex; gap: 12px; }
+.feedback-correct { background: #f0fdf4; border: 1px solid #22c55e; }
+.feedback-wrong { background: #fef2f2; border: 1px solid #ef4444; }
+.feedback-icon { font-size: 22px; flex-shrink: 0; }
+.feedback-text h4 { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+.feedback-text p { font-size: 13px; line-height: 1.6; }
+.feedback-correct .feedback-text { color: #15803d; }
+.feedback-wrong .feedback-text { color: #b91c1c; }
+.kuis-footer { margin-top: 28px; display: flex; justify-content: flex-end; }
+.btn-next { background: var(--green-main); color: #fff; border: none; padding: 12px 28px; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; font-family: var(--font-body); transition: all .2s; display: flex; align-items: center; gap: 8px; }
+.btn-next:hover { background: var(--green-dark); }
+.kuis-result { text-align: center; padding: 40px 20px; }
+.result-circle { width: 120px; height: 120px; border-radius: 50%; background: linear-gradient(135deg, var(--green-main), var(--green-light)); margin: 0 auto 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 8px 32px rgba(58,125,90,0.35); }
+.result-score { font-size: 36px; font-weight: 900; color: #fff; font-family: var(--font-display); }
+.result-label { font-size: 12px; color: rgba(255,255,255,0.8); }
+.result-grade { font-size: 20px; font-weight: 700; color: var(--green-dark); margin-bottom: 8px; }
+.result-stars { font-size: 28px; margin-bottom: 20px; }
+.btn-retry { background: none; border: 2px solid var(--green-main); color: var(--green-main); padding: 10px 24px; border-radius: 8px; font-family: var(--font-body); font-size: 14px; font-weight: 600; cursor: pointer; transition: all .2s; }
+.btn-retry:hover { background: var(--green-main); color: #fff; }
+
+/* ── FORUM PAGE ── */
+.forum-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+.forum-header h2 { font-size: 22px; font-family: var(--font-display); color: var(--green-dark); }
+.btn-new-topic { background: var(--green-main); color: #fff; border: none; padding: 10px 20px; border-radius: 10px; font-family: var(--font-body); font-size: 14px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: all .2s; }
+.btn-new-topic:hover { background: var(--green-dark); }
+.forum-thread {
+  background: #fff; border-radius: var(--radius); border: 1px solid var(--gray-200);
+  padding: 20px 24px; margin-bottom: 14px; display: flex; gap: 16px;
+  box-shadow: var(--shadow-sm); transition: box-shadow .2s; cursor: pointer;
+}
+.forum-thread:hover { box-shadow: var(--shadow-md); }
+.forum-avatar { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px; color: #fff; flex-shrink: 0; }
+.fa-1 { background: linear-gradient(135deg, #667eea, #764ba2); }
+.fa-2 { background: linear-gradient(135deg, #f093fb, #f5576c); }
+.fa-3 { background: linear-gradient(135deg, #4facfe, #00f2fe); }
+.forum-thread-body { flex: 1; }
+.forum-thread-name { font-size: 14px; font-weight: 700; color: var(--green-dark); }
+.forum-thread-q { font-size: 15px; color: var(--gray-800); margin: 4px 0; line-height: 1.5; }
+.forum-thread-meta { font-size: 12px; color: var(--gray-400); display: flex; gap: 16px; align-items: center; margin-top: 8px; }
+.forum-reply-count { background: var(--green-pale); color: var(--green-main); padding: 3px 10px; border-radius: 99px; font-weight: 600; font-size: 12px; }
+
+/* ── TUGAS PAGE ── */
+.tugas-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.tugas-card { background: #fff; border-radius: var(--radius); border: 1px solid var(--gray-200); overflow: hidden; box-shadow: var(--shadow-sm); transition: box-shadow .2s; }
+.tugas-card:hover { box-shadow: var(--shadow-md); }
+.tugas-card-header { background: var(--green-dark); padding: 20px 24px; }
+.tugas-card-label { font-size: 11px; color: rgba(255,255,255,0.6); text-transform: uppercase; letter-spacing: .1em; margin-bottom: 6px; }
+.tugas-card-header h3 { font-size: 17px; font-weight: 700; color: #fff; font-family: var(--font-display); }
+.tugas-card-body { padding: 20px 24px; }
+.tugas-desc { font-size: 14px; color: var(--gray-600); line-height: 1.7; margin-bottom: 16px; }
+.tugas-meta { display: flex; gap: 16px; margin-bottom: 20px; }
+.tugas-meta-item { display: flex; flex-direction: column; }
+.tugas-meta-item label { font-size: 11px; color: var(--gray-400); text-transform: uppercase; letter-spacing: .06em; }
+.tugas-meta-item span { font-size: 13px; font-weight: 600; color: var(--gray-800); margin-top: 2px; }
+.nilai-display { text-align: center; padding: 20px; background: var(--green-pale); border-radius: var(--radius-sm); margin-bottom: 16px; }
+.nilai-angka { font-size: 48px; font-weight: 900; color: var(--green-dark); font-family: var(--font-display); }
+.nilai-label { font-size: 12px; color: var(--gray-600); font-weight: 600; margin-top: 2px; }
+.nilai-stars { font-size: 24px; }
+.btn-kumpul { width: 100%; padding: 12px; background: var(--green-main); color: #fff; border: none; border-radius: 10px; font-family: var(--font-body); font-size: 14px; font-weight: 700; cursor: pointer; transition: all .2s; }
+.btn-kumpul:hover { background: var(--green-dark); }
+.tugas-status { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 99px; font-size: 12px; font-weight: 600; margin-bottom: 16px; }
+.status-pending { background: #fff7ed; color: #ea580c; }
+.status-done { background: #f0fdf4; color: #16a34a; }
+
+/* ── PENGUMUMAN PAGE ── */
+.pengumuman-list { display: flex; flex-direction: column; gap: 14px; }
+.pengumuman-item { background: #fff; border-radius: var(--radius); border: 1px solid var(--gray-200); padding: 20px 24px; box-shadow: var(--shadow-sm); display: flex; gap: 16px; }
+.pengumuman-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+.pi-1 { background: #fee2e2; }
+.pi-2 { background: #fef3c7; }
+.pi-3 { background: #dbeafe; }
+.pengumuman-title { font-size: 15px; font-weight: 700; color: var(--green-dark); margin-bottom: 4px; }
+.pengumuman-body { font-size: 14px; color: var(--gray-600); line-height: 1.6; }
+.pengumuman-date { font-size: 11px; color: var(--gray-400); margin-top: 8px; }
+
+/* ── PROFIL PAGE ── */
+.profil-header { background: linear-gradient(135deg, var(--green-dark), var(--green-mid)); border-radius: var(--radius); padding: 36px; color: #fff; display: flex; gap: 24px; align-items: center; margin-bottom: 24px; box-shadow: var(--shadow-md); }
+.profil-avatar-lg { width: 80px; height: 80px; border-radius: 50%; background: var(--green-light); display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: 900; border: 3px solid rgba(255,255,255,0.4); }
+.profil-name { font-size: 24px; font-family: var(--font-display); font-weight: 700; }
+.profil-email { font-size: 14px; opacity: .7; margin-top: 4px; }
+.profil-badge { margin-top: 10px; display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.15); padding: 5px 14px; border-radius: 99px; font-size: 13px; }
+.profil-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-bottom: 24px; }
+.profil-stat { background: #fff; border-radius: var(--radius); padding: 20px; text-align: center; border: 1px solid var(--gray-200); box-shadow: var(--shadow-sm); }
+.profil-stat .val { font-size: 32px; font-weight: 900; color: var(--green-dark); font-family: var(--font-display); }
+.profil-stat .lbl { font-size: 12px; color: var(--gray-400); margin-top: 4px; }
+
+/* ── PENGATURAN PAGE ── */
+.pengaturan-section { background: #fff; border-radius: var(--radius); border: 1px solid var(--gray-200); overflow: hidden; margin-bottom: 20px; box-shadow: var(--shadow-sm); }
+.pengaturan-section-title { padding: 18px 24px; border-bottom: 1px solid var(--gray-200); font-size: 15px; font-weight: 700; color: var(--green-dark); }
+.pengaturan-row { display: flex; align-items: center; justify-content: space-between; padding: 16px 24px; border-bottom: 1px solid var(--gray-100); }
+.pengaturan-row:last-child { border-bottom: none; }
+.pengaturan-row-label { font-size: 14px; color: var(--gray-800); }
+.pengaturan-row-desc { font-size: 12px; color: var(--gray-400); margin-top: 2px; }
+.toggle { width: 44px; height: 24px; border-radius: 99px; background: var(--gray-200); position: relative; cursor: pointer; transition: background .2s; }
+.toggle.on { background: var(--green-main); }
+.toggle-knob { width: 18px; height: 18px; border-radius: 50%; background: #fff; position: absolute; top: 3px; left: 3px; transition: left .2s; box-shadow: 0 1px 4px rgba(0,0,0,.2); }
+.toggle.on .toggle-knob { left: 23px; }
+
+/* ── EVALUASI PAGE ── */
+.eval-tabbar {
+  display:flex; gap:4px; margin-bottom:28px;
+  background:var(--gray-100); border-radius:12px; padding:4px;
+  width:fit-content;
+}
+.eval-tab {
+  padding:10px 24px; border:none; border-radius:9px;
+  font-family:var(--font-body); font-size:14px; font-weight:600;
+  color:var(--gray-600); cursor:pointer; background:none;
+  display:flex; align-items:center; gap:7px;
+  transition:all .2s;
+}
+.eval-tab-active {
+  background:#fff; color:var(--green-dark);
+  box-shadow:0 2px 8px rgba(26,71,49,.12); font-weight:700;
+}
+
+/* Hero card nilai */
+.eval-hero-card {
+  background:linear-gradient(135deg,var(--green-dark) 0%,var(--green-mid) 60%,var(--green-light) 100%);
+  border-radius:var(--radius); padding:32px 36px; color:#fff;
+  margin-bottom:20px; box-shadow:var(--shadow-lg);
+  display:flex; align-items:center; justify-content:space-between; gap:24px;
+}
+.eval-hero-left { flex:1; }
+.eval-hero-label { font-size:11px; opacity:.7; text-transform:uppercase; letter-spacing:.12em; margin-bottom:8px; }
+.eval-hero-score { font-size:72px; font-weight:900; font-family:var(--font-display); line-height:1; color:var(--gold-light); }
+.eval-hero-predikat { font-size:18px; font-weight:700; margin-top:6px; }
+.eval-hero-meta { font-size:13px; opacity:.65; margin-top:4px; }
+.eval-hero-bintang { font-size:22px; margin-top:10px; }
+.eval-hero-right { text-align:center; flex-shrink:0; }
+
+/* Mini grid kartu 4 komponen */
+.eval-mini-grid {
+  display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:20px;
+}
+.eval-mini-card {
+  background:#fff; border-radius:var(--radius); padding:18px 16px;
+  box-shadow:var(--shadow-sm); border:1px solid var(--gray-200);
+  text-align:center;
+}
+.eval-mini-icon {
+  width:36px; height:36px; border-radius:9px; font-size:16px;
+  display:flex; align-items:center; justify-content:center;
+  margin:0 auto 10px;
+}
+.eval-mini-val { font-size:32px; font-weight:900; color:var(--green-dark); font-family:var(--font-display); line-height:1; }
+.eval-mini-label { font-size:12px; font-weight:600; color:var(--gray-600); margin-top:4px; }
+.eval-mini-bobot { font-size:11px; color:var(--gray-400); margin-top:2px; }
+
+/* Card wrapper */
+.eval-card { background:#fff; border-radius:var(--radius); border:1px solid var(--gray-200); box-shadow:var(--shadow-sm); overflow:hidden; }
+.eval-card-header { padding:18px 24px; border-bottom:1px solid var(--gray-200); }
+.eval-card-header h3 { font-size:15px; font-weight:700; color:var(--green-dark); margin:0; }
+.eval-card-body { padding:20px 24px; }
+
+/* Baris komponen progress */
+.eval-comp-row { display:flex; align-items:flex-start; gap:14px; padding:16px 0; border-bottom:1px solid var(--gray-100); }
+.eval-comp-icon { width:38px; height:38px; border-radius:9px; display:flex; align-items:center; justify-content:center; font-size:16px; flex-shrink:0; }
+.eval-comp-detail { flex:1; }
+.eval-comp-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:7px; }
+.eval-comp-name { font-size:14px; font-weight:600; color:var(--gray-800); }
+.eval-comp-bobot { font-size:11px; color:var(--gray-400); margin-left:8px; }
+.eval-comp-val { font-size:16px; font-weight:800; color:var(--green-dark); }
+.eval-bar-track { background:var(--gray-200); border-radius:99px; height:8px; overflow:hidden; }
+.eval-bar-fill { height:100%; border-radius:99px; width:0%; transition:width 1.1s cubic-bezier(.4,0,.2,1); }
+.eval-comp-sub { font-size:12px; color:var(--gray-400); margin-top:5px; }
+
+/* Tabel perhitungan */
+.eval-table { width:100%; border-collapse:collapse; font-size:14px; }
+.eval-table thead tr { background:var(--gray-100); }
+.eval-table th { padding:12px 20px; font-weight:600; color:var(--gray-600); }
+.eval-table td { padding:13px 20px; color:var(--gray-800); border-top:1px solid var(--gray-100); }
+.eval-td-center { text-align:center; font-weight:700; }
+.eval-td-right { text-align:right; font-weight:700; }
+.eval-td-muted { color:var(--gray-400); font-weight:400; }
+.eval-td-green { color:var(--green-main); }
+.eval-tr-total { background:var(--green-pale); border-top:2px solid var(--green-light) !important; }
+.eval-tr-total td { border-top:2px solid var(--green-light); }
+
+/* Skala penilaian */
+.eval-skala-item {
+  text-align:center; padding:16px 10px; border-radius:var(--radius-sm);
+  background:var(--gray-100); border:2px solid transparent; transition:all .2s;
+}
+.eval-skala-item.eval-skala-active {
+  background:var(--green-pale); border-color:var(--green-main);
+}
+.eval-skala-range { font-size:11px; color:var(--gray-400); font-weight:600; margin-bottom:4px; }
+.eval-skala-grade { font-size:28px; font-weight:900; color:var(--green-dark); font-family:var(--font-display); }
+.eval-skala-label { font-size:11px; color:var(--gray-600); margin-top:4px; font-weight:500; }
+
+/* Status kelulusan */
+.eval-status-lulus {
+  background:linear-gradient(135deg,#f0fdf4,#dcfce7);
+  border:1.5px solid #22c55e; border-radius:var(--radius);
+  padding:22px 26px; display:flex; align-items:center; gap:18px;
+}
+.eval-status-gagal {
+  background:linear-gradient(135deg,#fef2f2,#fee2e2);
+  border:1.5px solid #ef4444; border-radius:var(--radius);
+  padding:22px 26px; display:flex; align-items:center; gap:18px;
+}
+
+/* Tombol aksi evaluasi */
+.eval-btn-primary { flex:1; min-width:150px; padding:12px 20px; background:var(--green-main); color:#fff; border:none; border-radius:10px; font-family:var(--font-body); font-size:14px; font-weight:700; cursor:pointer; transition:background .2s; }
+.eval-btn-primary:hover { background:var(--green-dark); }
+.eval-btn-ghost { flex:1; min-width:150px; padding:12px 20px; background:#fff; color:var(--green-dark); border:1.5px solid var(--gray-200); border-radius:10px; font-family:var(--font-body); font-size:14px; font-weight:700; cursor:pointer; transition:all .2s; }
+.eval-btn-ghost:hover { border-color:var(--green-main); color:var(--green-main); }
+.eval-btn-gold { flex:1; min-width:150px; padding:12px 20px; background:var(--gold); color:var(--green-dark); border:none; border-radius:10px; font-family:var(--font-body); font-size:14px; font-weight:700; cursor:pointer; transition:all .2s; }
+.eval-btn-gold:hover { background:var(--gold-light); }
+
+@media(max-width:900px) {
+  .eval-mini-grid { grid-template-columns:repeat(2,1fr); }
+  .eval-hero-card { flex-direction:column; }
+  .eval-hero-right { display:none; }
+  .eval-card-body { grid-template-columns:repeat(2,1fr) !important; }
+}
+
+/* ── MODAL ── */
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 2000; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity .3s; }
+.modal-overlay.show { opacity: 1; pointer-events: all; }
+.modal { background: #fff; border-radius: var(--radius); width: 520px; max-width: 95vw; overflow: hidden; transform: scale(.92); transition: transform .3s; box-shadow: var(--shadow-lg); }
+.modal-overlay.show .modal { transform: scale(1); }
+.modal-header { background: var(--green-dark); padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; }
+.modal-header h3 { color: #fff; font-size: 17px; font-weight: 700; }
+.modal-close { background: none; border: none; color: rgba(255,255,255,0.7); font-size: 20px; cursor: pointer; }
+.modal-body { padding: 24px; }
+.form-group { margin-bottom: 18px; }
+.form-group label { display: block; font-size: 13px; font-weight: 600; color: var(--green-dark); margin-bottom: 6px; }
+.form-group textarea, .form-group input {
+  width: 100%; padding: 12px 14px; border-radius: 8px;
+  border: 1.5px solid var(--gray-200); outline: none; font-family: var(--font-body);
+  font-size: 14px; color: var(--gray-800); resize: vertical;
+  transition: border-color .2s;
+}
+.form-group textarea:focus, .form-group input:focus { border-color: var(--green-main); }
+.btn-submit { width: 100%; padding: 12px; background: var(--green-main); color: #fff; border: none; border-radius: 10px; font-family: var(--font-body); font-size: 15px; font-weight: 700; cursor: pointer; transition: background .2s; }
+.btn-submit:hover { background: var(--green-dark); }
+
+/* ── RESPONSIVE ── */
+@media(max-width: 900px) {
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.open { transform: translateX(0); }
+  .main-content { margin-left: 0; }
+  .stats-grid, .materi-grid { grid-template-columns: repeat(2,1fr); }
+  .video-layout, .modul-layout, .tugas-grid { grid-template-columns: 1fr; }
+  .progress-card { flex-direction: column; }
+}
+
+/* ── LANDING HERO (buat halaman awal) ── */
+.hero { background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-mid) 60%, var(--green-light) 100%); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 40px 20px; }
+.hero-inner { max-width: 900px; text-align: center; color: #fff; }
+.hero-logo { width: 80px; height: 80px; border-radius: 50%; background: rgba(255,255,255,0.15); backdrop-filter: blur(8px); border: 2px solid rgba(255,255,255,0.3); display: flex; align-items: center; justify-content: center; font-size: 36px; font-weight: 900; font-family: var(--font-display); margin: 0 auto 20px; }
+.hero h1 { font-family: var(--font-display); font-size: clamp(32px, 5vw, 56px); font-weight: 900; margin-bottom: 12px; line-height: 1.15; }
+.hero h1 span { color: var(--gold-light); }
+.hero p { font-size: 18px; opacity: .85; margin-bottom: 36px; line-height: 1.7; max-width: 580px; margin-left: auto; margin-right: auto; }
+.hero-pills { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 40px; }
+.hero-pill { background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25); padding: 8px 20px; border-radius: 99px; font-size: 14px; font-weight: 500; }
+.btn-enter { background: var(--gold); color: var(--green-dark); padding: 16px 40px; border-radius: 12px; font-size: 17px; font-weight: 800; border: none; cursor: pointer; font-family: var(--font-body); transition: all .25s; box-shadow: 0 8px 32px rgba(0,0,0,0.2); }
+.btn-enter:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(0,0,0,0.25); }
+.hero-features { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-top: 48px; }
+.hero-feature { background: rgba(255,255,255,0.1); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.15); border-radius: var(--radius); padding: 24px 20px; text-align: center; }
+.hero-feature .fi { font-size: 32px; margin-bottom: 10px; }
+.hero-feature h4 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+.hero-feature p { font-size: 13px; opacity: .75; line-height: 1.5; }
+
+/* Hamburger */
+.hamburger { display: none; position: fixed; top: 14px; left: 14px; z-index: 1100; background: var(--green-dark); border: none; border-radius: 8px; width: 40px; height: 40px; align-items: center; justify-content: center; cursor: pointer; color: #fff; font-size: 20px; box-shadow: var(--shadow-md); }
+@media(max-width:900px) { .hamburger { display: flex; } }
+.overlay-bg { display: none; position: fixed; inset:0; background:rgba(0,0,0,.5); z-index:999; }
+.overlay-bg.show { display:block; }
+</style>
+</head>
+<body>
+
+<!-- LANDING PAGE -->
+<div id="landing">
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-logo">B</div>
+      <h1>Bekam <span>University</span></h1>
+      <p>Platform pembelajaran terapi bekam dan refleksi yang interaktif, mudah, dan fleksibel — belajar kapan saja dan di mana saja.</p>
+      <div class="hero-pills">
+        <span class="hero-pill">📚 12 Topik Materi</span>
+        <span class="hero-pill">🎬 18 Video</span>
+        <span class="hero-pill">📝 8 Kuis</span>
+        <span class="hero-pill">✅ 5 Tugas</span>
+      </div>
+      <button class="btn-enter" onclick="enterApp()">Masuk Belajar Sekarang →</button>
+      <div class="hero-features">
+        <div class="hero-feature">
+          <div class="fi">📖</div>
+          <h4>Materi Lengkap & Terstruktur</h4>
+          <p>Modul digital tersusun rapi dari dasar hingga mahir</p>
+        </div>
+        <div class="hero-feature">
+          <div class="fi">🎥</div>
+          <h4>Video Interaktif & Praktis</h4>
+          <p>Panduan visual langkah demi langkah yang mudah diikuti</p>
+        </div>
+        <div class="hero-feature">
+          <div class="fi">💬</div>
+          <h4>Diskusi & Tanya Jawab</h4>
+          <p>Forum aktif bersama instruktur dan peserta lainnya</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app" style="display:none;">
+
+<button class="hamburger" onclick="toggleSidebar()">☰</button>
+<div class="overlay-bg" id="overlayBg" onclick="toggleSidebar()"></div>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-circle">B</div>
+    <div class="logo-text">
+      <strong>BEKAM UNIVERSITY</strong>
+      Pelatihan Terapi Bekam
+    </div>
+  </div>
+  <div class="sidebar-user">
+    <small>Selamat datang,</small>
+    <p>👤 Peserta</p>
+  </div>
+  <div class="sidebar-search">
+    <input type="text" placeholder="Cari materi...">
+  </div>
+  <nav class="sidebar-nav">
+    <a class="nav-item active" onclick="showPage('dashboard')"><span class="nav-icon">🏠</span> Dashboard</a>
+    <a class="nav-item" onclick="showPage('materi')"><span class="nav-icon">📚</span> Materi</a>
+    <a class="nav-item" onclick="showPage('video')"><span class="nav-icon">🎬</span> Video</a>
+    <a class="nav-item" onclick="showPage('kuis')"><span class="nav-icon">📝</span> Kuis</a>
+    <a class="nav-item" onclick="showPage('evaluasi')"><span class="nav-icon">📊</span> Evaluasi</a>
+    <a class="nav-item" onclick="showPage('tugas')"><span class="nav-icon">✅</span> Tugas</a>
+    <a class="nav-item" onclick="showPage('forum')"><span class="nav-icon">💬</span> Forum Diskusi</a>
+    <a class="nav-item" onclick="showPage('pengumuman')"><span class="nav-icon">📢</span> Pengumuman</a>
+    <a class="nav-item" onclick="showPage('profil')"><span class="nav-icon">👤</span> Profil</a>
+    <a class="nav-item" onclick="showPage('pengaturan')"><span class="nav-icon">⚙️</span> Pengaturan</a>
+  </nav>
+  <div class="sidebar-footer">
+    <a onclick="document.getElementById('app').style.display='none'; document.getElementById('landing').style.display='block';">
+      🚪 Keluar
+    </a>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main-content">
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="topbar-search">
+      <span>🔍</span>
+      <input type="text" placeholder="Cari materi atau topik...">
+    </div>
+    <div class="topbar-right">
+      <button class="btn-icon">🔔</button>
+      <div class="avatar" onclick="showPage('profil')">P</div>
+    </div>
+  </div>
+
+  <!-- ── DASHBOARD ── -->
+  <div class="page active" id="page-dashboard">
+    <div class="dashboard-greeting">
+      <h1>Halo, Peserta! 👋</h1>
+      <p>Selamat belajar hari ini</p>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card" onclick="showPage('materi')">
+        <div class="stat-icon">📚</div>
+        <div class="stat-label">Materi</div>
+        <div class="stat-val">12</div>
+        <div class="stat-sub">Topik tersedia</div>
+      </div>
+      <div class="stat-card" onclick="showPage('video')">
+        <div class="stat-icon">🎬</div>
+        <div class="stat-label">Video</div>
+        <div class="stat-val">18</div>
+        <div class="stat-sub">Video pembelajaran</div>
+      </div>
+      <div class="stat-card" onclick="showPage('kuis')">
+        <div class="stat-icon">📝</div>
+        <div class="stat-label">Kuis</div>
+        <div class="stat-val">8</div>
+        <div class="stat-sub">Kuis interaktif</div>
+      </div>
+      <div class="stat-card" onclick="showPage('tugas')">
+        <div class="stat-icon">✅</div>
+        <div class="stat-label">Tugas</div>
+        <div class="stat-val">5</div>
+        <div class="stat-sub">Tugas & evaluasi</div>
+      </div>
+    </div>
+
+    <div class="progress-card">
+      <div class="progress-info">
+        <h3>Progress Belajar</h3>
+        <div class="progress-pct">75%</div>
+        <p>Anda telah menyelesaikan 9 dari 12 materi</p>
+      </div>
+      <div class="progress-bar-wrap">
+        <label>Progres keseluruhan</label>
+        <div class="prog-track">
+          <div class="prog-fill" id="mainProgress" style="width:0%"></div>
+        </div>
+        <p style="color:rgba(255,255,255,0.65);font-size:13px;margin-top:10px;">Terus semangat! Anda hampir selesai. 🎉</p>
+      </div>
+      <div class="progress-emoji">🏆</div>
+    </div>
+
+    <div class="section-header">
+      <h2>Materi Terbaru</h2>
+      <button class="btn-link" onclick="showPage('materi')">Lihat semua →</button>
+    </div>
+    <div class="materi-grid">
+      <div class="materi-card" onclick="showPage('materi')">
+        <div class="materi-thumb materi-thumb-1">🫶</div>
+        <div class="materi-info">
+          <h4>Pengertian Bekam dan Refleksi</h4>
+          <small>📖 Modul 1 · 8 halaman</small>
+        </div>
+      </div>
+      <div class="materi-card" onclick="showPage('materi')">
+        <div class="materi-thumb materi-thumb-2">🔧</div>
+        <div class="materi-info">
+          <h4>Alat dan Bahan Terapi</h4>
+          <small>📖 Modul 2 · 12 halaman</small>
+        </div>
+      </div>
+      <div class="materi-card" onclick="showPage('materi')">
+        <div class="materi-thumb materi-thumb-3">👣</div>
+        <div class="materi-info">
+          <h4>Titik-Titik Refleksi Tubuh</h4>
+          <small>📖 Modul 3 · 15 halaman</small>
+        </div>
+      </div>
+      <div class="materi-card" onclick="showPage('materi')">
+        <div class="materi-thumb materi-thumb-4">⚕️</div>
+        <div class="materi-info">
+          <h4>Teknik Dasar Bekam</h4>
+          <small>📖 Modul 4 · Video 12 menit</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── MATERI ── -->
+  <div class="page" id="page-materi">
+    <div class="modul-layout">
+      <div class="modul-sidebar">
+        <div class="modul-sidebar-header">
+          <h3>Daftar Modul</h3>
+          <p>12 topik pembelajaran</p>
+        </div>
+        <div class="modul-list-item active" onclick="switchModul(this,0)">
+          <div class="modul-num">1</div>
+          <div>
+            <div class="modul-title-sm">Pengertian Bekam & Refleksi</div>
+            <div class="modul-page-info">8 halaman</div>
+          </div>
+        </div>
+        <div class="modul-list-item" onclick="switchModul(this,1)">
+          <div class="modul-num">2</div>
+          <div>
+            <div class="modul-title-sm">Alat dan Bahan Terapi</div>
+            <div class="modul-page-info">25 halaman</div>
+          </div>
+        </div>
+        <div class="modul-list-item" onclick="switchModul(this,2)">
+          <div class="modul-num">3</div>
+          <div>
+            <div class="modul-title-sm">Titik-Titik Refleksi Kaki</div>
+            <div class="modul-page-info">18 halaman</div>
+          </div>
+        </div>
+        <div class="modul-list-item" onclick="switchModul(this,3)">
+          <div class="modul-num">4</div>
+          <div>
+            <div class="modul-title-sm">Teknik Dasar Bekam</div>
+            <div class="modul-page-info">20 halaman</div>
+          </div>
+        </div>
+        <div class="modul-list-item" onclick="switchModul(this,4)">
+          <div class="modul-num">5</div>
+          <div>
+            <div class="modul-title-sm">Bekam Basah vs Kering</div>
+            <div class="modul-page-info">14 halaman</div>
+          </div>
+        </div>
+        <div class="modul-list-item" onclick="switchModul(this,5)">
+          <div class="modul-num">6</div>
+          <div>
+            <div class="modul-title-sm">Prosedur Sterilisasi Alat</div>
+            <div class="modul-page-info">10 halaman</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modul-content" id="modulContent">
+        <!-- Modul 1 -->
+        <div id="modul-0">
+          <div class="modul-content-header">
+            <div class="bab-label">Bab 1</div>
+            <h2>Pengertian Bekam dan Refleksi</h2>
+          </div>
+          <div class="modul-body">
+            <div class="modul-intro">Bekam (Hijama) adalah metode pengobatan tradisional dengan cara menghisap permukaan kulit menggunakan kop/wadah khusus untuk memperlancar sirkulasi darah dan mengeluarkan toksin.</div>
+            <div class="modul-section-title">Definisi Terapi Bekam</div>
+            <p style="font-size:14px;color:var(--gray-600);line-height:1.8;margin-bottom:14px;">Terapi bekam merupakan salah satu metode pengobatan alternatif tertua di dunia yang telah dipraktikkan selama lebih dari 3.000 tahun. Teknik ini bekerja dengan menciptakan tekanan negatif pada permukaan kulit.</p>
+            <div class="modul-section-title">Manfaat Terapi Bekam</div>
+            <div class="alat-grid">
+              <div class="alat-item"><div class="alat-icon">💉</div><div><div class="alat-name">Detoksifikasi</div><div class="alat-desc">Mengeluarkan racun dan zat berbahaya</div></div></div>
+              <div class="alat-item"><div class="alat-icon">❤️</div><div><div class="alat-name">Sirkulasi Darah</div><div class="alat-desc">Memperlancar aliran darah</div></div></div>
+              <div class="alat-item"><div class="alat-icon">😌</div><div><div class="alat-name">Relaksasi</div><div class="alat-desc">Mengurangi stres dan ketegangan</div></div></div>
+              <div class="alat-item"><div class="alat-icon">🛡️</div><div><div class="alat-name">Imunitas</div><div class="alat-desc">Meningkatkan sistem kekebalan tubuh</div></div></div>
+            </div>
+          </div>
+          <div class="modul-nav">
+            <span class="modul-nav-info">1 / 8 halaman</span>
+            <div style="display:flex;gap:10px;">
+              <button class="btn-nav btn-nav-ghost" disabled>← Sebelumnya</button>
+              <button class="btn-nav btn-nav-solid">Selanjutnya →</button>
+            </div>
+          </div>
+        </div>
+        <!-- Modul 2 -->
+        <div id="modul-1" style="display:none;">
+          <div class="modul-content-header">
+            <div class="bab-label">Bab 2</div>
+            <h2>Alat dan Bahan Terapi</h2>
+          </div>
+          <div class="modul-body">
+            <div class="modul-intro">Alat dan bahan yang digunakan dalam terapi bekam dan refleksi harus bersih, steril, dan berkualitas agar terapi aman dan efektif.</div>
+            <div class="modul-section-title">A. Alat Bekam</div>
+            <div class="alat-grid">
+              <div class="alat-item"><div class="alat-icon">🫙</div><div><div class="alat-name">Cup Bekam</div><div class="alat-desc">Kop berbahan kaca, plastik, atau silikon</div></div></div>
+              <div class="alat-item"><div class="alat-icon">🔧</div><div><div class="alat-name">Pompa Vakum</div><div class="alat-desc">Untuk menciptakan tekanan negatif</div></div></div>
+              <div class="alat-item"><div class="alat-icon">🩸</div><div><div class="alat-name">Jarum Lancet</div><div class="alat-desc">Untuk bekam basah (satu pakai)</div></div></div>
+              <div class="alat-item"><div class="alat-icon">🧴</div><div><div class="alat-name">Alkohol Swab</div><div class="alat-desc">Untuk sterilisasi area kulit</div></div></div>
+              <div class="alat-item"><div class="alat-icon">🧻</div><div><div class="alat-name">Kapas Steril</div><div class="alat-desc">Membersihkan bekas bekam</div></div></div>
+              <div class="alat-item"><div class="alat-icon">🧤</div><div><div class="alat-name">Sarung Tangan</div><div class="alat-desc">APD wajib terapis bekam</div></div></div>
+            </div>
+            <div class="info-box">
+              <div class="info-box-icon">ℹ️</div>
+              <p><strong>Penting!</strong> Pastikan semua alat dalam kondisi bersih dan steril sebelum digunakan. Jarum lancet wajib sekali pakai dan langsung dibuang ke kotak limbah medis.</p>
+            </div>
+          </div>
+          <div class="modul-nav">
+            <span class="modul-nav-info">7 / 25 halaman</span>
+            <div style="display:flex;gap:10px;">
+              <button class="btn-nav btn-nav-ghost">← Sebelumnya</button>
+              <button class="btn-nav btn-nav-solid">Selanjutnya →</button>
+            </div>
+          </div>
+        </div>
+        <!-- Modul 3 -->
+        <div id="modul-2" style="display:none;">
+          <div class="modul-content-header">
+            <div class="bab-label">Bab 3</div>
+            <h2>Titik-Titik Refleksi Kaki</h2>
+          </div>
+          <div class="modul-body">
+            <div class="modul-intro">Berikut beberapa titik refleksi penting pada kaki yang berhubungan langsung dengan organ-organ dalam tubuh.</div>
+            <div class="modul-section-title">Peta Refleksi Telapak Kaki</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:16px;">
+              <div>
+                <h4 style="color:var(--green-dark);margin-bottom:12px;font-size:15px;">Kaki Kanan</h4>
+                <div style="display:flex;flex-direction:column;gap:8px;">
+                  <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:var(--gray-700);">
+                    <span style="width:10px;height:10px;border-radius:50%;background:#22c55e;flex-shrink:0;"></span> Kepala / Otak
+                  </div>
+                  <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:var(--gray-700);">
+                    <span style="width:10px;height:10px;border-radius:50%;background:#3b82f6;flex-shrink:0;"></span> Mata & Telinga
+                  </div>
+                  <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:var(--gray-700);">
+                    <span style="width:10px;height:10px;border-radius:50%;background:#f59e0b;flex-shrink:0;"></span> Paru-Paru
+                  </div>
+                  <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:var(--gray-700);">
+                    <span style="width:10px;height:10px;border-radius:50%;background:#ef4444;flex-shrink:0;"></span> Jantung
+                  </div>
+                  <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:var(--gray-700);">
+                    <span style="width:10px;height:10px;border-radius:50%;background:#8b5cf6;flex-shrink:0;"></span> Liver / Hati
+                  </div>
+                  <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:var(--gray-700);">
+                    <span style="width:10px;height:10px;border-radius:50%;background:#06b6d4;flex-shrink:0;"></span> Ginjal
+                  </div>
+                  <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:var(--gray-700);">
+                    <span style="width:10px;height:10px;border-radius:50%;background:#84cc16;flex-shrink:0;"></span> Usus Besar & Halus
+                  </div>
+                </div>
+              </div>
+              <div>
+                <svg viewBox="0 0 120 200" style="width:100%;max-width:200px;border-radius:12px;background:#fef9ef;border:1px solid var(--gray-200);padding:10px;">
+                  <ellipse cx="60" cy="90" rx="38" ry="70" fill="#fde8d0" stroke="#d4a080" stroke-width="1.5"/>
+                  <ellipse cx="60" cy="30" rx="18" ry="14" fill="#22c55e" opacity=".7"/>
+                  <ellipse cx="45" cy="50" rx="10" ry="8" fill="#3b82f6" opacity=".6"/>
+                  <ellipse cx="75" cy="50" rx="10" ry="8" fill="#3b82f6" opacity=".6"/>
+                  <ellipse cx="60" cy="70" rx="22" ry="12" fill="#f59e0b" opacity=".6"/>
+                  <ellipse cx="50" cy="90" rx="12" ry="10" fill="#ef4444" opacity=".6"/>
+                  <ellipse cx="72" cy="90" rx="12" ry="10" fill="#8b5cf6" opacity=".6"/>
+                  <ellipse cx="60" cy="115" rx="18" ry="12" fill="#06b6d4" opacity=".6"/>
+                  <ellipse cx="60" cy="145" rx="24" ry="18" fill="#84cc16" opacity=".5"/>
+                  <text x="60" y="185" text-anchor="middle" font-size="9" fill="#7a7a7a">Telapak Kaki</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="modul-nav">
+            <span class="modul-nav-info">15 / 18 halaman</span>
+            <div style="display:flex;gap:10px;">
+              <button class="btn-nav btn-nav-ghost">← Sebelumnya</button>
+              <button class="btn-nav btn-nav-solid">Selanjutnya →</button>
+            </div>
+          </div>
+        </div>
+        <!-- Moduls 4,5,6 placeholder -->
+        <div id="modul-3" style="display:none;">
+          <div class="modul-content-header"><div class="bab-label">Bab 4</div><h2>Teknik Dasar Bekam</h2></div>
+          <div class="modul-body"><div class="modul-intro">Pelajari langkah-langkah melakukan teknik bekam dasar dengan benar dan aman sesuai prosedur medis.</div><div class="modul-section-title">Langkah Bekam Basah</div><ol style="padding-left:20px;font-size:14px;color:var(--gray-600);line-height:2.2;"><li>Bersihkan area kulit yang akan dibekam</li><li>Oleskan minyak zaitun tipis-tipis</li><li>Pasang cup bekam dan pompa vakum</li><li>Biarkan selama 3–5 menit</li><li>Sayat ringan dengan jarum lancet steril</li><li>Pasang kembali cup selama 3–7 menit</li><li>Bersihkan dan tutup luka</li></ol></div>
+          <div class="modul-nav"><span class="modul-nav-info">1 / 20 halaman</span><div style="display:flex;gap:10px;"><button class="btn-nav btn-nav-ghost">← Sebelumnya</button><button class="btn-nav btn-nav-solid">Selanjutnya →</button></div></div>
+        </div>
+        <div id="modul-4" style="display:none;">
+          <div class="modul-content-header"><div class="bab-label">Bab 5</div><h2>Bekam Basah vs Bekam Kering</h2></div>
+          <div class="modul-body"><div class="modul-intro">Dua jenis utama bekam memiliki prosedur, manfaat, dan indikasi berbeda. Pelajari perbedaannya di sini.</div><div class="alat-grid"><div class="alat-item" style="flex-direction:column;align-items:flex-start;"><div class="alat-name" style="font-size:16px;margin-bottom:8px;">💧 Bekam Basah</div><div class="alat-desc">Kombinasi hisap vakum + sayatan; mengeluarkan darah kotor; lebih efektif untuk detoksifikasi.</div></div><div class="alat-item" style="flex-direction:column;align-items:flex-start;"><div class="alat-name" style="font-size:16px;margin-bottom:8px;">🌬️ Bekam Kering</div><div class="alat-desc">Hanya vakum tanpa sayatan; lebih aman untuk pemula; cocok untuk relaksasi otot.</div></div></div></div>
+          <div class="modul-nav"><span class="modul-nav-info">1 / 14 halaman</span><div style="display:flex;gap:10px;"><button class="btn-nav btn-nav-ghost">← Sebelumnya</button><button class="btn-nav btn-nav-solid">Selanjutnya →</button></div></div>
+        </div>
+        <div id="modul-5" style="display:none;">
+          <div class="modul-content-header"><div class="bab-label">Bab 6</div><h2>Prosedur Sterilisasi Alat</h2></div>
+          <div class="modul-body"><div class="modul-intro">Sterilisasi yang benar adalah kunci keamanan terapi bekam. Pastikan semua alat bebas dari kontaminasi.</div><ol style="padding-left:20px;font-size:14px;color:var(--gray-600);line-height:2.2;"><li>Cuci cup dengan sabun antiseptik</li><li>Rendam dalam larutan klorin 0.5% selama 10 menit</li><li>Bilas dengan air steril</li><li>Keringkan dalam wadah tertutup</li><li>Sterilisasi akhir dengan autoklaf (jika tersedia)</li></ol><div class="info-box"><div class="info-box-icon">⚠️</div><p>Jarum lancet dan alat sekali pakai TIDAK BOLEH disterilkan untuk digunakan kembali.</p></div></div>
+          <div class="modul-nav"><span class="modul-nav-info">1 / 10 halaman</span><div style="display:flex;gap:10px;"><button class="btn-nav btn-nav-ghost">← Sebelumnya</button><button class="btn-nav btn-nav-solid">Selanjutnya →</button></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── VIDEO ── -->
+  <div class="page" id="page-video">
+    <h2 style="font-family:var(--font-display);font-size:24px;color:var(--green-dark);margin-bottom:24px;">Video Pembelajaran Interaktif</h2>
+    <div class="video-layout">
+      <div>
+        <div class="video-player-wrap">
+          <div class="video-placeholder" id="videoPlaceholder">
+            <div style="text-align:center;color:rgba(255,255,255,0.7);">
+              <div style="font-size:14px;margin-bottom:16px;opacity:.7;" id="videoTitle">Teknik Dasar Bekam</div>
+              <div class="play-btn" onclick="togglePlay()" id="playBtn">▶</div>
+            </div>
+          </div>
+          <div class="video-controls">
+            <button class="ctrl-btn" onclick="togglePlay()" id="ctrlPlay">▶</button>
+            <button class="ctrl-btn">⏮</button>
+            <button class="ctrl-btn">⏭</button>
+            <span class="time-display" id="timeDisplay">04:25 / 12:30</span>
+            <div class="progress-thin" onclick="seekVideo(event)">
+              <div class="progress-thin-fill" id="vidProgress"></div>
+            </div>
+            <span class="vol-icon">🔊</span>
+          </div>
+        </div>
+        <div class="video-meta">
+          <h2 id="videoMetaTitle">Teknik Dasar Bekam</h2>
+          <div class="video-tabs">
+            <button class="vtab active" onclick="switchVtab(this,'desc')">Deskripsi</button>
+            <button class="vtab" onclick="switchVtab(this,'materi')">Materi</button>
+            <button class="vtab" onclick="switchVtab(this,'catatan')">Catatan</button>
+          </div>
+          <div class="video-desc" id="videoDesc">Video ini menjelaskan langkah-langkah melakukan teknik bekam basah dengan benar dan aman. Dilengkapi demonstrasi visual dan panduan sterilisasi alat yang lengkap.</div>
+          <button class="dl-btn">⬇ Unduh Materi Pendukung</button>
+        </div>
+      </div>
+      <div class="video-playlist">
+        <div class="playlist-header">Daftar Video</div>
+        <div class="playlist-item" onclick="selectVideo(this,0,'Pengertian Bekam dan Refleksi','06:45','Pengenalan lengkap tentang terapi bekam dan refleksi, sejarah, serta manfaat utamanya.')">
+          <span class="playlist-num">1</span>
+          <div class="playlist-title">Pengertian Bekam dan Refleksi</div>
+          <span class="playlist-dur">06:45</span>
+          <span class="playlist-check">✅</span>
+        </div>
+        <div class="playlist-item" onclick="selectVideo(this,1,'Alat dan Bahan Terapi','08:20','Panduan lengkap mengenal alat dan bahan yang digunakan dalam terapi bekam.')">
+          <span class="playlist-num">2</span>
+          <div class="playlist-title">Alat dan Bahan Terapi</div>
+          <span class="playlist-dur">08:20</span>
+          <span class="playlist-check">✅</span>
+        </div>
+        <div class="playlist-item" onclick="selectVideo(this,2,'Titik-Titik Refleksi','10:03','Peta lengkap titik-titik refleksi pada telapak kaki dan hubungannya dengan organ tubuh.')">
+          <span class="playlist-num">3</span>
+          <div class="playlist-title">Titik-Titik Refleksi</div>
+          <span class="playlist-dur">10:03</span>
+          <span class="playlist-check"></span>
+        </div>
+        <div class="playlist-item active" onclick="selectVideo(this,3,'Teknik Dasar Bekam','12:30','Video ini menjelaskan langkah-langkah melakukan teknik bekam basah dengan benar dan aman.')">
+          <span class="playlist-num">4</span>
+          <div class="playlist-title">Teknik Dasar Bekam</div>
+          <span class="playlist-dur">12:30</span>
+          <span class="playlist-check">✅</span>
+        </div>
+        <div class="playlist-item" onclick="selectVideo(this,4,'Teknik Refleksi Kaki','09:15','Langkah praktis melakukan terapi refleksi kaki untuk pemula hingga mahir.')">
+          <span class="playlist-num">5</span>
+          <div class="playlist-title">Teknik Refleksi Kaki</div>
+          <span class="playlist-dur">09:15</span>
+          <span class="playlist-check"></span>
+        </div>
+        <div class="playlist-item" onclick="selectVideo(this,5,'Bekam Kering untuk Pemula','07:50','Tutorial bekam kering yang aman dan mudah untuk pemula.')">
+          <span class="playlist-num">6</span>
+          <div class="playlist-title">Bekam Kering untuk Pemula</div>
+          <span class="playlist-dur">07:50</span>
+          <span class="playlist-check"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── KUIS ── -->
+  <div class="page" id="page-kuis">
+
+    <!-- Judul halaman -->
+    <div style="margin-bottom:24px;">
+      <h1 style="font-family:var(--font-display);font-size:26px;color:var(--green-dark);margin-bottom:4px;">📝 Kuis Pembelajaran</h1>
+      <p style="font-size:14px;color:var(--gray-400);">Kerjakan kuis untuk menguji pemahaman Anda terhadap materi yang telah dipelajari.</p>
+    </div>
+
+    <!-- PANEL KUIS -->
+    <div id="panelKuis">
+      <div class="kuis-wrap">
+        <div class="kuis-header">
+          <h2>📝 Kuis: Teknik Dasar Bekam</h2>
+          <span class="kuis-badge" id="kuisBadge">Soal 1 dari 5</span>
+        </div>
+        <div class="kuis-body">
+          <div class="kuis-progress-bar">
+            <div class="kuis-progress-fill" id="kuisProgressFill" style="width:20%"></div>
+          </div>
+          <div id="kuisContent"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PLACEHOLDER REKAP (dipindah ke page-evaluasi) - kept for JS compat -->
+    <div id="panelRekap" style="display:none;">
+
+      <!-- ── Kartu Nilai Utama ── -->
+      <div class="eval-hero-card">
+        <div class="eval-hero-left">
+          <div class="eval-hero-label">NILAI AKHIR KESELURUHAN</div>
+          <div class="eval-hero-score" id="rekapNilaiAkhir">82</div>
+          <div class="eval-hero-predikat" id="rekapPredikat">Sangat Baik 🎉</div>
+          <div class="eval-hero-meta">Peserta Bekam University · Periode Mei–Juli 2026</div>
+          <div class="eval-hero-bintang" id="rekapBintang">⭐⭐⭐⭐☆</div>
+        </div>
+        <div class="eval-hero-right">
+          <svg width="150" height="150" viewBox="0 0 150 150">
+            <circle cx="75" cy="75" r="62" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="12"/>
+            <circle cx="75" cy="75" r="62" fill="none" stroke="var(--gold-light)" stroke-width="12"
+              stroke-dasharray="390" id="rekapCircle" stroke-dashoffset="74"
+              stroke-linecap="round" transform="rotate(-90 75 75)" style="transition:stroke-dashoffset 1.2s ease;"/>
+            <text x="75" y="69" text-anchor="middle" fill="#fff" font-size="30" font-weight="900" font-family="Playfair Display,serif" id="rekapCircleVal">82</text>
+            <text x="75" y="90" text-anchor="middle" fill="rgba(255,255,255,0.65)" font-size="12">dari 100</text>
+          </svg>
+          <div style="font-size:12px;color:rgba(255,255,255,0.6);margin-top:6px;text-align:center;">Nilai Akhir</div>
+        </div>
+      </div>
+
+      <!-- ── 4 Kartu Mini Komponen ── -->
+      <div class="eval-mini-grid">
+        <div class="eval-mini-card" style="border-top:4px solid var(--green-light);">
+          <div class="eval-mini-icon" style="background:#e0f2fe;">📝</div>
+          <div class="eval-mini-val" id="miniNilaiKuis">80</div>
+          <div class="eval-mini-label">Kuis Interaktif</div>
+          <div class="eval-mini-bobot">Bobot 30%</div>
+        </div>
+        <div class="eval-mini-card" style="border-top:4px solid #f59e0b;">
+          <div class="eval-mini-icon" style="background:#fef9c3;">✅</div>
+          <div class="eval-mini-val">85</div>
+          <div class="eval-mini-label">Tugas & Praktik</div>
+          <div class="eval-mini-bobot">Bobot 35%</div>
+        </div>
+        <div class="eval-mini-card" style="border-top:4px solid #a855f7;">
+          <div class="eval-mini-icon" style="background:#f3e8ff;">💬</div>
+          <div class="eval-mini-val">78</div>
+          <div class="eval-mini-label">Partisipasi Forum</div>
+          <div class="eval-mini-bobot">Bobot 15%</div>
+        </div>
+        <div class="eval-mini-card" style="border-top:4px solid #3b82f6;">
+          <div class="eval-mini-icon" style="background:#dcfce7;">📚</div>
+          <div class="eval-mini-val">75</div>
+          <div class="eval-mini-label">Penyelesaian Materi</div>
+          <div class="eval-mini-bobot">Bobot 20%</div>
+        </div>
+      </div>
+
+      <!-- ── Breakdown Progress Bar ── -->
+      <div class="eval-card" style="margin-bottom:20px;">
+        <div class="eval-card-header">
+          <h3>📋 Rincian Komponen Penilaian</h3>
+        </div>
+        <div class="eval-card-body">
+
+          <div class="eval-comp-row">
+            <div class="eval-comp-icon" style="background:#e0f2fe;">📝</div>
+            <div class="eval-comp-detail">
+              <div class="eval-comp-top">
+                <div>
+                  <span class="eval-comp-name">Kuis Interaktif</span>
+                  <span class="eval-comp-bobot">Bobot 30%</span>
+                </div>
+                <span class="eval-comp-val" id="nilaiKuis">80</span>
+              </div>
+              <div class="eval-bar-track">
+                <div class="eval-bar-fill" id="barKuis" style="background:var(--green-light);width:0%"></div>
+              </div>
+              <div class="eval-comp-sub">5 kuis diselesaikan · Rata-rata <span id="avgKuis">80</span>/100</div>
+            </div>
+          </div>
+
+          <div class="eval-comp-row">
+            <div class="eval-comp-icon" style="background:#fef9c3;">✅</div>
+            <div class="eval-comp-detail">
+              <div class="eval-comp-top">
+                <div>
+                  <span class="eval-comp-name">Tugas & Praktik</span>
+                  <span class="eval-comp-bobot">Bobot 35%</span>
+                </div>
+                <span class="eval-comp-val">85</span>
+              </div>
+              <div class="eval-bar-track">
+                <div class="eval-bar-fill" id="barTugas" style="background:#f59e0b;width:0%"></div>
+              </div>
+              <div class="eval-comp-sub">1 tugas dinilai · 2 tugas belum dikumpulkan · Nilai: 85/100</div>
+            </div>
+          </div>
+
+          <div class="eval-comp-row">
+            <div class="eval-comp-icon" style="background:#f3e8ff;">💬</div>
+            <div class="eval-comp-detail">
+              <div class="eval-comp-top">
+                <div>
+                  <span class="eval-comp-name">Partisipasi Forum</span>
+                  <span class="eval-comp-bobot">Bobot 15%</span>
+                </div>
+                <span class="eval-comp-val">78</span>
+              </div>
+              <div class="eval-bar-track">
+                <div class="eval-bar-fill" id="barForum" style="background:#a855f7;width:0%"></div>
+              </div>
+              <div class="eval-comp-sub">3 topik diikuti · 2 balasan diberikan</div>
+            </div>
+          </div>
+
+          <div class="eval-comp-row" style="border:none;padding-bottom:0;">
+            <div class="eval-comp-icon" style="background:#dcfce7;">📚</div>
+            <div class="eval-comp-detail">
+              <div class="eval-comp-top">
+                <div>
+                  <span class="eval-comp-name">Penyelesaian Materi</span>
+                  <span class="eval-comp-bobot">Bobot 20%</span>
+                </div>
+                <span class="eval-comp-val">75</span>
+              </div>
+              <div class="eval-bar-track">
+                <div class="eval-bar-fill" id="barMateri" style="background:#3b82f6;width:0%"></div>
+              </div>
+              <div class="eval-comp-sub">9 dari 12 modul telah diselesaikan (75%)</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ── Tabel Perhitungan ── -->
+      <div class="eval-card" style="margin-bottom:20px;">
+        <div class="eval-card-header">
+          <h3>🧮 Perhitungan Nilai Akhir</h3>
+        </div>
+        <table class="eval-table">
+          <thead>
+            <tr>
+              <th style="text-align:left;">Komponen</th>
+              <th>Nilai Mentah</th>
+              <th>Bobot</th>
+              <th>Kontribusi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span style="margin-right:6px;">📝</span>Kuis Interaktif</td>
+              <td class="eval-td-center" id="tNilaiKuis">80</td>
+              <td class="eval-td-center eval-td-muted">× 30%</td>
+              <td class="eval-td-right eval-td-green" id="tKontribKuis">24.00</td>
+            </tr>
+            <tr>
+              <td><span style="margin-right:6px;">✅</span>Tugas & Praktik</td>
+              <td class="eval-td-center">85</td>
+              <td class="eval-td-center eval-td-muted">× 35%</td>
+              <td class="eval-td-right eval-td-green">29.75</td>
+            </tr>
+            <tr>
+              <td><span style="margin-right:6px;">💬</span>Partisipasi Forum</td>
+              <td class="eval-td-center">78</td>
+              <td class="eval-td-center eval-td-muted">× 15%</td>
+              <td class="eval-td-right eval-td-green">11.70</td>
+            </tr>
+            <tr>
+              <td><span style="margin-right:6px;">📚</span>Penyelesaian Materi</td>
+              <td class="eval-td-center">75</td>
+              <td class="eval-td-center eval-td-muted">× 20%</td>
+              <td class="eval-td-right eval-td-green">15.00</td>
+            </tr>
+            <tr class="eval-tr-total">
+              <td style="font-weight:800;color:var(--green-dark);">🏆 NILAI AKHIR</td>
+              <td colspan="2" class="eval-td-center" style="font-size:12px;color:var(--gray-400);">(80×0.30) + (85×0.35) + (78×0.15) + (75×0.20)</td>
+              <td class="eval-td-right" style="font-size:22px;font-weight:900;color:var(--green-dark);font-family:var(--font-display);" id="tNilaiAkhir">82.45</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- ── Konversi Predikat ── -->
+      <div class="eval-card" style="margin-bottom:20px;">
+        <div class="eval-card-header">
+          <h3>📌 Skala Penilaian & Predikat</h3>
+        </div>
+        <div class="eval-card-body" style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;">
+          <div class="eval-skala-item eval-skala-active" id="skala-a">
+            <div class="eval-skala-range">90–100</div>
+            <div class="eval-skala-grade">A</div>
+            <div class="eval-skala-label">Luar Biasa</div>
+          </div>
+          <div class="eval-skala-item" id="skala-b">
+            <div class="eval-skala-range">80–89</div>
+            <div class="eval-skala-grade">B</div>
+            <div class="eval-skala-label">Sangat Baik</div>
+          </div>
+          <div class="eval-skala-item" id="skala-c">
+            <div class="eval-skala-range">70–79</div>
+            <div class="eval-skala-grade">C</div>
+            <div class="eval-skala-label">Baik</div>
+          </div>
+          <div class="eval-skala-item" id="skala-d">
+            <div class="eval-skala-range">&lt; 70</div>
+            <div class="eval-skala-grade">D</div>
+            <div class="eval-skala-label">Perlu Perbaikan</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Status Kelulusan ── -->
+      <div id="statusKelulusan" class="eval-status-lulus" style="margin-bottom:20px;">
+        <div style="font-size:44px;flex-shrink:0;">🎓</div>
+        <div>
+          <div style="font-size:17px;font-weight:800;color:#15803d;">Selamat! Anda Dinyatakan Lulus</div>
+          <div style="font-size:14px;color:#166534;margin-top:4px;line-height:1.6;">Nilai akhir Anda memenuhi standar kelulusan minimum (≥ 70). Selesaikan semua tugas yang tertunda dan ikuti ujian akhir untuk mendapatkan sertifikat resmi.</div>
+        </div>
+      </div>
+
+      <!-- ── Tombol Aksi ── -->
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <button onclick="switchEvalTab('kuis');renderKuis();" class="eval-btn-primary">📝 Ulangi Kuis</button>
+        <button onclick="showPage('tugas')" class="eval-btn-ghost">✅ Lengkapi Tugas</button>
+        <button onclick="alert('Sertifikat akan tersedia setelah semua komponen selesai.')" class="eval-btn-gold">🎓 Unduh Sertifikat</button>
+      </div>
+
+    </div><!-- end panelRekap placeholder -->
+  </div><!-- end page-kuis -->
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <!-- ── EVALUASI (Halaman Terpisah dengan Tab Ganda) ── -->
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <div class="page" id="page-evaluasi">
+
+    <!-- Judul Halaman -->
+    <div style="margin-bottom:24px;">
+      <h1 style="font-family:var(--font-display);font-size:26px;color:var(--green-dark);margin-bottom:4px;">📊 Evaluasi Pembelajaran</h1>
+      <p style="font-size:14px;color:var(--gray-400);">Pantau perkembangan dan penilaian akhir Anda secara keseluruhan di sini.</p>
+    </div>
+
+    <!-- ── TAB NAVIGASI EVALUASI ── -->
+    <div class="eval-tabbar" style="margin-bottom:24px;">
+      <button id="evalTab1" class="eval-tab eval-tab-active" onclick="switchEvalPageTab('ringkasan')">
+        <span>🎯</span> Ringkasan Nilai
+      </button>
+      <button id="evalTab2" class="eval-tab" onclick="switchEvalPageTab('detail')">
+        <span>🧮</span> Detail &amp; Perhitungan
+      </button>
+    </div>
+
+    <!-- ══════════ TAB 1: RINGKASAN NILAI ══════════ -->
+    <div id="evalPanelRingkasan">
+
+      <!-- Kartu Nilai Utama -->
+      <div class="eval-hero-card" style="margin-bottom:24px;">
+        <div class="eval-hero-left">
+          <div class="eval-hero-label">NILAI AKHIR KESELURUHAN</div>
+          <div class="eval-hero-score" id="rekapNilaiAkhir">82</div>
+          <div class="eval-hero-predikat" id="rekapPredikat">Sangat Baik 🎉</div>
+          <div class="eval-hero-meta">Peserta Bekam University · Periode Mei–Juli 2026</div>
+          <div class="eval-hero-bintang" id="rekapBintang">⭐⭐⭐⭐☆</div>
+        </div>
+        <div class="eval-hero-right">
+          <svg width="150" height="150" viewBox="0 0 150 150">
+            <circle cx="75" cy="75" r="62" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="12"/>
+            <circle cx="75" cy="75" r="62" fill="none" stroke="var(--gold-light)" stroke-width="12"
+              stroke-dasharray="390" id="rekapCircle" stroke-dashoffset="74"
+              stroke-linecap="round" transform="rotate(-90 75 75)" style="transition:stroke-dashoffset 1.2s ease;"/>
+            <text x="75" y="69" text-anchor="middle" fill="#fff" font-size="30" font-weight="900" font-family="Playfair Display,serif" id="rekapCircleVal">82</text>
+            <text x="75" y="90" text-anchor="middle" fill="rgba(255,255,255,0.65)" font-size="12">dari 100</text>
+          </svg>
+          <div style="font-size:12px;color:rgba(255,255,255,0.6);margin-top:6px;text-align:center;">Nilai Akhir</div>
+        </div>
+      </div>
+
+      <!-- 4 Kartu Mini Komponen -->
+      <div class="eval-mini-grid" style="margin-bottom:24px;">
+        <div class="eval-mini-card" style="border-top:4px solid var(--green-light);">
+          <div class="eval-mini-icon" style="background:#e0f2fe;">📝</div>
+          <div class="eval-mini-val" id="miniNilaiKuis">80</div>
+          <div class="eval-mini-label">Kuis Interaktif</div>
+          <div class="eval-mini-bobot">Bobot 30%</div>
+        </div>
+        <div class="eval-mini-card" style="border-top:4px solid #f59e0b;">
+          <div class="eval-mini-icon" style="background:#fef9c3;">✅</div>
+          <div class="eval-mini-val">85</div>
+          <div class="eval-mini-label">Tugas &amp; Praktik</div>
+          <div class="eval-mini-bobot">Bobot 35%</div>
+        </div>
+        <div class="eval-mini-card" style="border-top:4px solid #a855f7;">
+          <div class="eval-mini-icon" style="background:#f3e8ff;">💬</div>
+          <div class="eval-mini-val">78</div>
+          <div class="eval-mini-label">Partisipasi Forum</div>
+          <div class="eval-mini-bobot">Bobot 15%</div>
+        </div>
+        <div class="eval-mini-card" style="border-top:4px solid #3b82f6;">
+          <div class="eval-mini-icon" style="background:#dcfce7;">📚</div>
+          <div class="eval-mini-val">75</div>
+          <div class="eval-mini-label">Penyelesaian Materi</div>
+          <div class="eval-mini-bobot">Bobot 20%</div>
+        </div>
+      </div>
+
+      <!-- Grafik Persentase Visual -->
+      <div class="eval-card" style="margin-bottom:20px;">
+        <div class="eval-card-header" style="display:flex;align-items:center;justify-content:space-between;">
+          <h3>📈 Distribusi Persentase Penilaian Akhir</h3>
+          <span style="font-size:12px;color:var(--gray-400);">Total bobot: 100%</span>
+        </div>
+        <div class="eval-card-body">
+          <!-- Stacked Bar Visual -->
+          <div style="margin-bottom:20px;">
+            <div style="font-size:13px;color:var(--gray-600);margin-bottom:10px;font-weight:600;">Komposisi Nilai Akhir (Stacked Bar)</div>
+            <div style="height:38px;border-radius:99px;overflow:hidden;display:flex;box-shadow:0 2px 8px rgba(0,0,0,0.08);">
+              <div id="stackKuis" style="width:24%;background:var(--green-light);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;transition:width 1s ease;white-space:nowrap;padding:0 6px;">
+                24.0
+              </div>
+              <div id="stackTugas" style="width:29.75%;background:#f59e0b;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;transition:width 1s ease;white-space:nowrap;padding:0 6px;">
+                29.8
+              </div>
+              <div style="width:11.7%;background:#a855f7;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;white-space:nowrap;padding:0 4px;">
+                11.7
+              </div>
+              <div style="width:15%;background:#3b82f6;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;white-space:nowrap;padding:0 6px;">
+                15.0
+              </div>
+            </div>
+            <!-- Legenda -->
+            <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;">
+              <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--gray-600);">
+                <span style="width:12px;height:12px;border-radius:3px;background:var(--green-light);flex-shrink:0;"></span> Kuis (30%)
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--gray-600);">
+                <span style="width:12px;height:12px;border-radius:3px;background:#f59e0b;flex-shrink:0;"></span> Tugas &amp; Praktik (35%)
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--gray-600);">
+                <span style="width:12px;height:12px;border-radius:3px;background:#a855f7;flex-shrink:0;"></span> Forum (15%)
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--gray-600);">
+                <span style="width:12px;height:12px;border-radius:3px;background:#3b82f6;flex-shrink:0;"></span> Materi (20%)
+              </div>
+            </div>
+          </div>
+
+          <!-- Progress Bar per Komponen -->
+          <div style="display:flex;flex-direction:column;gap:16px;margin-top:6px;">
+            <!-- Kuis -->
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span style="width:10px;height:10px;border-radius:50%;background:var(--green-light);"></span>
+                  <span style="font-size:13px;font-weight:600;color:var(--gray-800);">Kuis Interaktif</span>
+                  <span style="font-size:11px;color:var(--gray-400);">Bobot 30%</span>
+                </div>
+                <div style="text-align:right;">
+                  <span style="font-size:15px;font-weight:800;color:var(--green-dark);" id="nilaiKuisEval">80</span>
+                  <span style="font-size:11px;color:var(--gray-400);margin-left:4px;">/ 100</span>
+                  <span style="font-size:11px;font-weight:700;color:var(--green-main);margin-left:8px;" id="kontribKuisEval">→ 24.0 poin</span>
+                </div>
+              </div>
+              <div class="eval-bar-track">
+                <div class="eval-bar-fill" id="evalBarKuis" style="background:var(--green-light);width:0%;"></div>
+              </div>
+            </div>
+            <!-- Tugas -->
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span style="width:10px;height:10px;border-radius:50%;background:#f59e0b;"></span>
+                  <span style="font-size:13px;font-weight:600;color:var(--gray-800);">Tugas &amp; Praktik</span>
+                  <span style="font-size:11px;color:var(--gray-400);">Bobot 35%</span>
+                </div>
+                <div style="text-align:right;">
+                  <span style="font-size:15px;font-weight:800;color:var(--green-dark);">85</span>
+                  <span style="font-size:11px;color:var(--gray-400);margin-left:4px;">/ 100</span>
+                  <span style="font-size:11px;font-weight:700;color:#f59e0b;margin-left:8px;">→ 29.75 poin</span>
+                </div>
+              </div>
+              <div class="eval-bar-track">
+                <div class="eval-bar-fill" id="evalBarTugas" style="background:#f59e0b;width:0%;"></div>
+              </div>
+            </div>
+            <!-- Forum -->
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span style="width:10px;height:10px;border-radius:50%;background:#a855f7;"></span>
+                  <span style="font-size:13px;font-weight:600;color:var(--gray-800);">Partisipasi Forum</span>
+                  <span style="font-size:11px;color:var(--gray-400);">Bobot 15%</span>
+                </div>
+                <div style="text-align:right;">
+                  <span style="font-size:15px;font-weight:800;color:var(--green-dark);">78</span>
+                  <span style="font-size:11px;color:var(--gray-400);margin-left:4px;">/ 100</span>
+                  <span style="font-size:11px;font-weight:700;color:#a855f7;margin-left:8px;">→ 11.7 poin</span>
+                </div>
+              </div>
+              <div class="eval-bar-track">
+                <div class="eval-bar-fill" id="evalBarForum" style="background:#a855f7;width:0%;"></div>
+              </div>
+            </div>
+            <!-- Materi -->
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span style="width:10px;height:10px;border-radius:50%;background:#3b82f6;"></span>
+                  <span style="font-size:13px;font-weight:600;color:var(--gray-800);">Penyelesaian Materi</span>
+                  <span style="font-size:11px;color:var(--gray-400);">Bobot 20%</span>
+                </div>
+                <div style="text-align:right;">
+                  <span style="font-size:15px;font-weight:800;color:var(--green-dark);">75</span>
+                  <span style="font-size:11px;color:var(--gray-400);margin-left:4px;">/ 100</span>
+                  <span style="font-size:11px;font-weight:700;color:#3b82f6;margin-left:8px;">→ 15.0 poin</span>
+                </div>
+              </div>
+              <div class="eval-bar-track">
+                <div class="eval-bar-fill" id="evalBarMateri" style="background:#3b82f6;width:0%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Status Kelulusan -->
+      <div id="evalStatusKelulusan" class="eval-status-lulus" style="margin-bottom:20px;">
+        <div style="font-size:44px;flex-shrink:0;">🎓</div>
+        <div>
+          <div style="font-size:17px;font-weight:800;color:#15803d;">Selamat! Anda Dinyatakan Lulus</div>
+          <div style="font-size:14px;color:#166534;margin-top:4px;line-height:1.6;">Nilai akhir Anda memenuhi standar kelulusan minimum (≥ 70). Selesaikan semua tugas yang tertunda dan ikuti ujian akhir untuk mendapatkan sertifikat resmi.</div>
+        </div>
+      </div>
+
+      <!-- Tombol Aksi -->
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <button onclick="showPage('kuis');renderKuis();" class="eval-btn-primary">📝 Ke Halaman Kuis</button>
+        <button onclick="showPage('tugas')" class="eval-btn-ghost">✅ Lengkapi Tugas</button>
+        <button onclick="alert('Sertifikat akan tersedia setelah semua komponen selesai.')" class="eval-btn-gold">🎓 Unduh Sertifikat</button>
+      </div>
+
+    </div><!-- end evalPanelRingkasan -->
+
+    <!-- ══════════ TAB 2: DETAIL & PERHITUNGAN ══════════ -->
+    <div id="evalPanelDetail" style="display:none;">
+
+      <!-- Breakdown Progress Bar Detail -->
+      <div class="eval-card" style="margin-bottom:20px;">
+        <div class="eval-card-header">
+          <h3>📋 Rincian Komponen Penilaian</h3>
+        </div>
+        <div class="eval-card-body">
+
+          <div class="eval-comp-row">
+            <div class="eval-comp-icon" style="background:#e0f2fe;">📝</div>
+            <div class="eval-comp-detail">
+              <div class="eval-comp-top">
+                <div>
+                  <span class="eval-comp-name">Kuis Interaktif</span>
+                  <span class="eval-comp-bobot">Bobot 30%</span>
+                </div>
+                <span class="eval-comp-val" id="nilaiKuis">80</span>
+              </div>
+              <div class="eval-bar-track">
+                <div class="eval-bar-fill" id="barKuis" style="background:var(--green-light);width:0%"></div>
+              </div>
+              <div class="eval-comp-sub">5 kuis diselesaikan · Rata-rata <span id="avgKuis">80</span>/100</div>
+            </div>
+          </div>
+
+          <div class="eval-comp-row">
+            <div class="eval-comp-icon" style="background:#fef9c3;">✅</div>
+            <div class="eval-comp-detail">
+              <div class="eval-comp-top">
+                <div>
+                  <span class="eval-comp-name">Tugas &amp; Praktik</span>
+                  <span class="eval-comp-bobot">Bobot 35%</span>
+                </div>
+                <span class="eval-comp-val">85</span>
+              </div>
+              <div class="eval-bar-track">
+                <div class="eval-bar-fill" id="barTugas" style="background:#f59e0b;width:0%"></div>
+              </div>
+              <div class="eval-comp-sub">1 tugas dinilai · 2 tugas belum dikumpulkan · Nilai: 85/100</div>
+            </div>
+          </div>
+
+          <div class="eval-comp-row">
+            <div class="eval-comp-icon" style="background:#f3e8ff;">💬</div>
+            <div class="eval-comp-detail">
+              <div class="eval-comp-top">
+                <div>
+                  <span class="eval-comp-name">Partisipasi Forum</span>
+                  <span class="eval-comp-bobot">Bobot 15%</span>
+                </div>
+                <span class="eval-comp-val">78</span>
+              </div>
+              <div class="eval-bar-track">
+                <div class="eval-bar-fill" id="barForum" style="background:#a855f7;width:0%"></div>
+              </div>
+              <div class="eval-comp-sub">3 topik diikuti · 2 balasan diberikan</div>
+            </div>
+          </div>
+
+          <div class="eval-comp-row" style="border:none;padding-bottom:0;">
+            <div class="eval-comp-icon" style="background:#dcfce7;">📚</div>
+            <div class="eval-comp-detail">
+              <div class="eval-comp-top">
+                <div>
+                  <span class="eval-comp-name">Penyelesaian Materi</span>
+                  <span class="eval-comp-bobot">Bobot 20%</span>
+                </div>
+                <span class="eval-comp-val">75</span>
+              </div>
+              <div class="eval-bar-track">
+                <div class="eval-bar-fill" id="barMateri" style="background:#3b82f6;width:0%"></div>
+              </div>
+              <div class="eval-comp-sub">9 dari 12 modul telah diselesaikan (75%)</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Tabel Perhitungan -->
+      <div class="eval-card" style="margin-bottom:20px;">
+        <div class="eval-card-header">
+          <h3>🧮 Perhitungan Nilai Akhir</h3>
+        </div>
+        <table class="eval-table">
+          <thead>
+            <tr>
+              <th style="text-align:left;">Komponen</th>
+              <th>Nilai Mentah</th>
+              <th>Bobot</th>
+              <th>Kontribusi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span style="margin-right:6px;">📝</span>Kuis Interaktif</td>
+              <td class="eval-td-center" id="tNilaiKuis">80</td>
+              <td class="eval-td-center eval-td-muted">× 30%</td>
+              <td class="eval-td-right eval-td-green" id="tKontribKuis">24.00</td>
+            </tr>
+            <tr>
+              <td><span style="margin-right:6px;">✅</span>Tugas &amp; Praktik</td>
+              <td class="eval-td-center">85</td>
+              <td class="eval-td-center eval-td-muted">× 35%</td>
+              <td class="eval-td-right eval-td-green">29.75</td>
+            </tr>
+            <tr>
+              <td><span style="margin-right:6px;">💬</span>Partisipasi Forum</td>
+              <td class="eval-td-center">78</td>
+              <td class="eval-td-center eval-td-muted">× 15%</td>
+              <td class="eval-td-right eval-td-green">11.70</td>
+            </tr>
+            <tr>
+              <td><span style="margin-right:6px;">📚</span>Penyelesaian Materi</td>
+              <td class="eval-td-center">75</td>
+              <td class="eval-td-center eval-td-muted">× 20%</td>
+              <td class="eval-td-right eval-td-green">15.00</td>
+            </tr>
+            <tr class="eval-tr-total">
+              <td style="font-weight:800;color:var(--green-dark);">🏆 NILAI AKHIR</td>
+              <td colspan="2" class="eval-td-center" style="font-size:12px;color:var(--gray-400);">(80×0.30) + (85×0.35) + (78×0.15) + (75×0.20)</td>
+              <td class="eval-td-right" style="font-size:22px;font-weight:900;color:var(--green-dark);font-family:var(--font-display);" id="tNilaiAkhir">82.45</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Skala Penilaian & Predikat -->
+      <div class="eval-card" style="margin-bottom:20px;">
+        <div class="eval-card-header">
+          <h3>📌 Skala Penilaian &amp; Predikat</h3>
+        </div>
+        <div class="eval-card-body" style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;">
+          <div class="eval-skala-item" id="skala-a">
+            <div class="eval-skala-range">90–100</div>
+            <div class="eval-skala-grade">A</div>
+            <div class="eval-skala-label">Luar Biasa</div>
+          </div>
+          <div class="eval-skala-item eval-skala-active" id="skala-b">
+            <div class="eval-skala-range">80–89</div>
+            <div class="eval-skala-grade">B</div>
+            <div class="eval-skala-label">Sangat Baik</div>
+          </div>
+          <div class="eval-skala-item" id="skala-c">
+            <div class="eval-skala-range">70–79</div>
+            <div class="eval-skala-grade">C</div>
+            <div class="eval-skala-label">Baik</div>
+          </div>
+          <div class="eval-skala-item" id="skala-d">
+            <div class="eval-skala-range">&lt; 70</div>
+            <div class="eval-skala-grade">D</div>
+            <div class="eval-skala-label">Perlu Perbaikan</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tombol Aksi -->
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <button onclick="showPage('kuis');renderKuis();" class="eval-btn-primary">📝 Ulangi Kuis</button>
+        <button onclick="showPage('tugas')" class="eval-btn-ghost">✅ Lengkapi Tugas</button>
+        <button onclick="alert('Sertifikat akan tersedia setelah semua komponen selesai.')" class="eval-btn-gold">🎓 Unduh Sertifikat</button>
+      </div>
+
+    </div><!-- end evalPanelDetail -->
+  </div><!-- end page-evaluasi -->
+
+  <!-- ── TUGAS ── -->
+  <div class="page" id="page-tugas">
+    <h2 style="font-family:var(--font-display);font-size:24px;color:var(--green-dark);margin-bottom:24px;">Tugas dan Evaluasi</h2>
+    <div class="tugas-grid">
+      <div class="tugas-card">
+        <div class="tugas-card-header">
+          <div class="tugas-card-label">Tugas Praktik</div>
+          <h3>Teknik Refleksi Kaki</h3>
+        </div>
+        <div class="tugas-card-body">
+          <span class="tugas-status status-done">✅ Sudah Dikumpulkan</span>
+          <p class="tugas-desc">Buat video praktik refleksi kaki sesuai dengan langkah yang telah dipelajari. Tunjukkan titik-titik refleksi utama dan teknik penekanan yang benar.</p>
+          <div class="tugas-meta">
+            <div class="tugas-meta-item"><label>Batas Waktu</label><span>20 Mei 2026</span></div>
+            <div class="tugas-meta-item"><label>Jenis</label><span>Video Praktik</span></div>
+          </div>
+          <div class="nilai-display">
+            <div class="nilai-angka">85</div>
+            <div class="nilai-label">Sangat Baik</div>
+            <div class="nilai-stars">⭐⭐⭐⭐☆</div>
+          </div>
+        </div>
+      </div>
+      <div class="tugas-card">
+        <div class="tugas-card-header">
+          <div class="tugas-card-label">Tugas Esai</div>
+          <h3>Manfaat Bekam Basah</h3>
+        </div>
+        <div class="tugas-card-body">
+          <span class="tugas-status status-pending">⏳ Belum Dikumpulkan</span>
+          <p class="tugas-desc">Tulis esai minimal 500 kata tentang manfaat bekam basah berdasarkan studi ilmiah dan pengalaman praktik. Sertakan referensi yang valid.</p>
+          <div class="tugas-meta">
+            <div class="tugas-meta-item"><label>Batas Waktu</label><span>25 Jun 2026</span></div>
+            <div class="tugas-meta-item"><label>Jenis</label><span>Esai Tertulis</span></div>
+          </div>
+          <button class="btn-kumpul" onclick="alert('Fitur upload tugas akan segera tersedia!')">📤 Kumpulkan Tugas</button>
+        </div>
+      </div>
+      <div class="tugas-card">
+        <div class="tugas-card-header" style="background:linear-gradient(135deg,#1a4731,#3a7d5a);">
+          <div class="tugas-card-label">Tugas Observasi</div>
+          <h3>Laporan Kunjungan Klinik</h3>
+        </div>
+        <div class="tugas-card-body">
+          <span class="tugas-status status-pending">⏳ Belum Dikumpulkan</span>
+          <p class="tugas-desc">Kunjungi klinik bekam terpercaya di sekitar Anda dan buat laporan observasi lengkap tentang prosedur, fasilitas, dan protokol kesehatan yang diterapkan.</p>
+          <div class="tugas-meta">
+            <div class="tugas-meta-item"><label>Batas Waktu</label><span>30 Jun 2026</span></div>
+            <div class="tugas-meta-item"><label>Jenis</label><span>Laporan Observasi</span></div>
+          </div>
+          <button class="btn-kumpul" onclick="alert('Fitur upload tugas akan segera tersedia!')">📤 Kumpulkan Tugas</button>
+        </div>
+      </div>
+      <div class="tugas-card">
+        <div class="tugas-card-header" style="background:linear-gradient(135deg,#2d6a4f,#52b788);">
+          <div class="tugas-card-label">Ujian Akhir</div>
+          <h3>Evaluasi Kompetensi</h3>
+        </div>
+        <div class="tugas-card-body">
+          <span class="tugas-status status-pending" style="background:#f0f4ff;color:#4f46e5;">🔒 Belum Dibuka</span>
+          <p class="tugas-desc">Ujian akhir akan menguji seluruh kompetensi yang telah dipelajari. Selesaikan semua modul dan kuis sebelum mengikuti evaluasi ini.</p>
+          <div class="tugas-meta">
+            <div class="tugas-meta-item"><label>Dibuka</label><span>1 Jul 2026</span></div>
+            <div class="tugas-meta-item"><label>Durasi</label><span>90 Menit</span></div>
+          </div>
+          <button class="btn-kumpul" style="background:#94a3b8;cursor:not-allowed;" disabled>🔒 Selesaikan semua materi</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── FORUM ── -->
+  <div class="page" id="page-forum">
+    <div class="forum-header">
+      <h2>💬 Forum Diskusi</h2>
+      <button class="btn-new-topic" onclick="openModal()">+ Buat Topik</button>
+    </div>
+    <div id="forumList">
+      <div class="forum-thread">
+        <div class="forum-avatar fa-1">D</div>
+        <div class="forum-thread-body">
+          <div class="forum-thread-name">Dini Gusabil</div>
+          <div class="forum-thread-q">Bagaimana cara menentukan titik refleksi yang tepat untuk pasien dengan diabetes?</div>
+          <div class="forum-thread-meta">
+            <span>10 Mei 2026 · 12:18</span>
+            <span class="forum-reply-count">3 balasan</span>
+          </div>
+        </div>
+      </div>
+      <div class="forum-thread">
+        <div class="forum-avatar fa-2">Y</div>
+        <div class="forum-thread-body">
+          <div class="forum-thread-name">Yuni Lusiawati</div>
+          <div class="forum-thread-q">Apa perbedaan bekam basah dan bekam kering dari sisi efektivitas dan keamanan?</div>
+          <div class="forum-thread-meta">
+            <span>10 Mei 2026 · 10:47</span>
+            <span class="forum-reply-count">5 balasan</span>
+          </div>
+        </div>
+      </div>
+      <div class="forum-thread">
+        <div class="forum-avatar fa-3">S</div>
+        <div class="forum-thread-body">
+          <div class="forum-thread-name">Siti Asimah</div>
+          <div class="forum-thread-q">Kapan waktu terbaik melakukan terapi refleksi? Pagi atau malam?</div>
+          <div class="forum-thread-meta">
+            <span>10 Mei 2026 · 21:03</span>
+            <span class="forum-reply-count">2 balasan</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── PENGUMUMAN ── -->
+  <div class="page" id="page-pengumuman">
+    <h2 style="font-family:var(--font-display);font-size:24px;color:var(--green-dark);margin-bottom:24px;">📢 Pengumuman</h2>
+    <div class="pengumuman-list">
+      <div class="pengumuman-item">
+        <div class="pengumuman-icon pi-1">🔔</div>
+        <div>
+          <div class="pengumuman-title">Jadwal Ujian Akhir Diumumkan</div>
+          <div class="pengumuman-body">Ujian akhir evaluasi kompetensi akan dilaksanakan pada 1 Juli 2026. Pastikan Anda telah menyelesaikan seluruh modul dan kuis sebelum tanggal tersebut.</div>
+          <div class="pengumuman-date">28 Mei 2026</div>
+        </div>
+      </div>
+      <div class="pengumuman-item">
+        <div class="pengumuman-icon pi-2">📚</div>
+        <div>
+          <div class="pengumuman-title">Modul Baru: Bekam untuk Ibu Hamil</div>
+          <div class="pengumuman-body">Modul khusus tentang terapi bekam yang aman untuk ibu hamil kini telah tersedia. Silakan akses di halaman Materi.</div>
+          <div class="pengumuman-date">20 Mei 2026</div>
+        </div>
+      </div>
+      <div class="pengumuman-item">
+        <div class="pengumuman-icon pi-3">🎓</div>
+        <div>
+          <div class="pengumuman-title">Sertifikat Kelulusan</div>
+          <div class="pengumuman-body">Peserta yang telah menyelesaikan seluruh materi, kuis, dan tugas akan mendapatkan sertifikat digital. Hubungi admin untuk informasi lebih lanjut.</div>
+          <div class="pengumuman-date">15 Mei 2026</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── PROFIL ── -->
+  <div class="page" id="page-profil">
+    <div class="profil-header">
+      <div class="profil-avatar-lg">P</div>
+      <div>
+        <div class="profil-name">Peserta</div>
+        <div class="profil-email">peserta@bekamuniversity.id</div>
+        <div class="profil-badge">🎓 Peserta Aktif</div>
+      </div>
+    </div>
+    <div class="profil-stats">
+      <div class="profil-stat"><div class="val">9</div><div class="lbl">Materi Selesai</div></div>
+      <div class="profil-stat"><div class="val">85</div><div class="lbl">Nilai Rata-rata</div></div>
+      <div class="profil-stat"><div class="val">75%</div><div class="lbl">Progress Keseluruhan</div></div>
+    </div>
+    <div class="pengaturan-section">
+      <div class="pengaturan-section-title">Informasi Akun</div>
+      <div class="pengaturan-row">
+        <div><div class="pengaturan-row-label">Nama Lengkap</div><div class="pengaturan-row-desc">Peserta Bekam University</div></div>
+        <button class="btn-nav btn-nav-ghost" style="padding:8px 16px;font-size:13px;">Edit</button>
+      </div>
+      <div class="pengaturan-row">
+        <div><div class="pengaturan-row-label">Email</div><div class="pengaturan-row-desc">peserta@bekamuniversity.id</div></div>
+        <button class="btn-nav btn-nav-ghost" style="padding:8px 16px;font-size:13px;">Edit</button>
+      </div>
+      <div class="pengaturan-row">
+        <div><div class="pengaturan-row-label">Bergabung Sejak</div><div class="pengaturan-row-desc">1 Mei 2026</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── PENGATURAN ── -->
+  <div class="page" id="page-pengaturan">
+    <h2 style="font-family:var(--font-display);font-size:24px;color:var(--green-dark);margin-bottom:24px;">⚙️ Pengaturan</h2>
+    <div class="pengaturan-section">
+      <div class="pengaturan-section-title">Notifikasi</div>
+      <div class="pengaturan-row">
+        <div><div class="pengaturan-row-label">Notifikasi Email</div><div class="pengaturan-row-desc">Terima update pengumuman via email</div></div>
+        <div class="toggle on" onclick="this.classList.toggle('on')"><div class="toggle-knob"></div></div>
+      </div>
+      <div class="pengaturan-row">
+        <div><div class="pengaturan-row-label">Pengingat Belajar</div><div class="pengaturan-row-desc">Reminder harian untuk belajar</div></div>
+        <div class="toggle on" onclick="this.classList.toggle('on')"><div class="toggle-knob"></div></div>
+      </div>
+      <div class="pengaturan-row">
+        <div><div class="pengaturan-row-label">Notifikasi Forum</div><div class="pengaturan-row-desc">Balasan di forum diskusi</div></div>
+        <div class="toggle" onclick="this.classList.toggle('on')"><div class="toggle-knob"></div></div>
+      </div>
+    </div>
+    <div class="pengaturan-section">
+      <div class="pengaturan-section-title">Tampilan</div>
+      <div class="pengaturan-row">
+        <div><div class="pengaturan-row-label">Mode Gelap</div><div class="pengaturan-row-desc">Ubah tampilan menjadi dark mode</div></div>
+        <div class="toggle" onclick="this.classList.toggle('on')"><div class="toggle-knob"></div></div>
+      </div>
+      <div class="pengaturan-row">
+        <div><div class="pengaturan-row-label">Ukuran Font</div><div class="pengaturan-row-desc">Standar (16px)</div></div>
+        <button class="btn-nav btn-nav-ghost" style="padding:8px 16px;font-size:13px;">Ubah</button>
+      </div>
+    </div>
+    <div class="pengaturan-section">
+      <div class="pengaturan-section-title">Akun</div>
+      <div class="pengaturan-row">
+        <div><div class="pengaturan-row-label">Ubah Password</div></div>
+        <button class="btn-nav btn-nav-ghost" style="padding:8px 16px;font-size:13px;">Ubah</button>
+      </div>
+      <div class="pengaturan-row">
+        <div><div class="pengaturan-row-label" style="color:#ef4444;">Keluar Akun</div></div>
+        <button class="btn-nav" style="background:#fef2f2;border-color:#fecaca;color:#ef4444;padding:8px 16px;font-size:13px;" onclick="document.getElementById('app').style.display='none'; document.getElementById('landing').style.display='block';">Keluar</button>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end main-content -->
+</div><!-- end app -->
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>💬 Buat Topik Baru</h3>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label>Judul Topik</label>
+        <input type="text" placeholder="Tulis pertanyaan atau topik diskusi...">
+      </div>
+      <div class="form-group">
+        <label>Isi Diskusi</label>
+        <textarea rows="5" placeholder="Jelaskan pertanyaan atau topik Anda secara detail..."></textarea>
+      </div>
+      <button class="btn-submit" onclick="submitForum()">Kirim Topik</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─ EVAL TAB SWITCH (lama, untuk kompatibilitas) ─
+function switchEvalTab(tab) {
+  // redirect ke halaman evaluasi jika dipanggil dari kuis result
+  if(tab === 'rekap') { showPage('evaluasi'); return; }
+}
+
+// ─ EVAL PAGE TAB SWITCH (baru, dua tab di halaman evaluasi) ─
+function switchEvalPageTab(tab) {
+  const isRingkasan = tab === 'ringkasan';
+  document.getElementById('evalPanelRingkasan').style.display = isRingkasan ? 'block' : 'none';
+  document.getElementById('evalPanelDetail').style.display = isRingkasan ? 'none' : 'block';
+  document.getElementById('evalTab1').className = 'eval-tab' + (isRingkasan ? ' eval-tab-active' : '');
+  document.getElementById('evalTab2').className = 'eval-tab' + (!isRingkasan ? ' eval-tab-active' : '');
+  if (!isRingkasan) animateEvalDetail();
+  else animateEvalRingkasan();
+}
+
+function animateEvalRingkasan() {
+  const nKuis = parseInt(document.getElementById('nilaiKuis').textContent) || 80;
+  setTimeout(() => {
+    document.getElementById('evalBarKuis').style.width = nKuis + '%';
+    document.getElementById('evalBarTugas').style.width = '85%';
+    document.getElementById('evalBarForum').style.width = '78%';
+    document.getElementById('evalBarMateri').style.width = '75%';
+    // Update circle
+    const na = Math.round(nKuis*0.30 + 85*0.35 + 78*0.15 + 75*0.20);
+    const offset = 390 - (390 * na / 100);
+    document.getElementById('rekapCircle').setAttribute('stroke-dashoffset', offset.toFixed(1));
+    document.getElementById('rekapCircleVal').textContent = na;
+    document.getElementById('rekapNilaiAkhir').textContent = na;
+  }, 120);
+}
+
+function animateEvalDetail() {
+  const nKuis = parseInt(document.getElementById('nilaiKuis').textContent) || 80;
+  setTimeout(() => {
+    document.getElementById('barKuis').style.width = nKuis + '%';
+    document.getElementById('barTugas').style.width = '85%';
+    document.getElementById('barForum').style.width = '78%';
+    document.getElementById('barMateri').style.width = '75%';
+  }, 120);
+}
+
+function highlightSkala(na) {
+  ['skala-a','skala-b','skala-c','skala-d'].forEach(id => {
+    document.getElementById(id).classList.remove('eval-skala-active');
+  });
+  if(na >= 90) document.getElementById('skala-a').classList.add('eval-skala-active');
+  else if(na >= 80) document.getElementById('skala-b').classList.add('eval-skala-active');
+  else if(na >= 70) document.getElementById('skala-c').classList.add('eval-skala-active');
+  else document.getElementById('skala-d').classList.add('eval-skala-active');
+}
+
+function updateRekapKuis(nilaiKuis) {
+  const naRaw = nilaiKuis*0.30 + 85*0.35 + 78*0.15 + 75*0.20;
+  const na = Math.round(naRaw);
+  document.getElementById('nilaiKuis').textContent = nilaiKuis;
+  document.getElementById('miniNilaiKuis').textContent = nilaiKuis;
+  document.getElementById('avgKuis').textContent = nilaiKuis;
+  document.getElementById('tNilaiKuis').textContent = nilaiKuis;
+  document.getElementById('tKontribKuis').textContent = (nilaiKuis*0.30).toFixed(2);
+  document.getElementById('tNilaiAkhir').textContent = naRaw.toFixed(2);
+  document.getElementById('rekapNilaiAkhir').textContent = na;
+  document.getElementById('rekapCircleVal').textContent = na;
+  // Sync ringkasan eval page
+  if(document.getElementById('nilaiKuisEval')) {
+    document.getElementById('nilaiKuisEval').textContent = nilaiKuis;
+    document.getElementById('kontribKuisEval').textContent = '→ ' + (nilaiKuis*0.30).toFixed(1) + ' poin';
+    document.getElementById('stackKuis').style.width = (nilaiKuis*0.30) + '%';
+    document.getElementById('stackKuis').textContent = (nilaiKuis*0.30).toFixed(1);
+  }
+  const offset = 390 - (390 * na / 100);
+  document.getElementById('rekapCircle').setAttribute('stroke-dashoffset', offset.toFixed(1));
+  const predikat = na>=90?'Luar Biasa 🏅':na>=80?'Sangat Baik 🎉':na>=70?'Baik 👍':na>=60?'Cukup':'Perlu Peningkatan';
+  document.getElementById('rekapPredikat').textContent = predikat;
+  const bintang = na>=90?'⭐⭐⭐⭐⭐':na>=80?'⭐⭐⭐⭐☆':na>=70?'⭐⭐⭐☆☆':'⭐⭐☆☆☆';
+  document.getElementById('rekapBintang').textContent = bintang;
+  highlightSkala(na);
+  const statusEl = document.getElementById('evalStatusKelulusan') || document.getElementById('statusKelulusan');
+  if(statusEl) {
+    if(na >= 70) {
+      statusEl.className = 'eval-status-lulus';
+      statusEl.innerHTML = '<div style="font-size:44px;flex-shrink:0;">🎓</div><div><div style="font-size:17px;font-weight:800;color:#15803d;">Selamat! Anda Dinyatakan Lulus</div><div style="font-size:14px;color:#166534;margin-top:4px;line-height:1.6;">Nilai akhir Anda memenuhi standar kelulusan minimum (≥ 70). Selesaikan semua tugas dan ikuti ujian akhir untuk mendapatkan sertifikat resmi.</div></div>';
+    } else {
+      statusEl.className = 'eval-status-gagal';
+      statusEl.innerHTML = '<div style="font-size:44px;flex-shrink:0;">📖</div><div><div style="font-size:17px;font-weight:800;color:#b91c1c;">Belum Memenuhi Standar Kelulusan</div><div style="font-size:14px;color:#991b1b;margin-top:4px;line-height:1.6;">Nilai akhir Anda belum mencapai batas minimum (≥ 70). Perbaiki nilai kuis dan lengkapi tugas yang belum dikerjakan.</div></div>';
+    }
+  }
+}
+
+// ─ NAVIGATION ─
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  const navItems = document.querySelectorAll('.nav-item');
+  navItems.forEach(n => { if(n.getAttribute('onclick') && n.getAttribute('onclick').includes("'"+id+"'")) n.classList.add('active'); });
+  if(window.innerWidth < 900) { document.getElementById('sidebar').classList.remove('open'); document.getElementById('overlayBg').classList.remove('show'); }
+  if(id === 'dashboard') { setTimeout(() => { document.getElementById('mainProgress').style.width = '75%'; }, 300); }
+  if(id === 'kuis') renderKuis();
+  if(id === 'evaluasi') { setTimeout(() => animateEvalRingkasan(), 300); }
+}
+
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('overlayBg').classList.toggle('show');
+}
+
+// ─ LANDING → APP ─
+function enterApp() {
+  document.getElementById('landing').style.display = 'none';
+  document.getElementById('app').style.display = 'block';
+  setTimeout(() => { document.getElementById('mainProgress').style.width = '75%'; }, 500);
+}
+
+// ─ MODUL SWITCH ─
+function switchModul(el, idx) {
+  document.querySelectorAll('.modul-list-item').forEach(i => i.classList.remove('active'));
+  el.classList.add('active');
+  for(let i=0;i<6;i++) { const m = document.getElementById('modul-'+i); if(m) m.style.display = i===idx?'block':'none'; }
+}
+
+// ─ VIDEO ─
+let playing = false;
+let vidInterval;
+let progress = 35;
+function togglePlay() {
+  playing = !playing;
+  document.getElementById('playBtn').textContent = playing ? '⏸' : '▶';
+  document.getElementById('ctrlPlay').textContent = playing ? '⏸' : '▶';
+  if(playing) {
+    vidInterval = setInterval(() => {
+      progress = Math.min(progress + 0.5, 100);
+      document.getElementById('vidProgress').style.width = progress + '%';
+      const total = 750; const cur = Math.floor(total * progress/100);
+      const m = Math.floor(cur/60); const s = cur%60;
+      document.getElementById('timeDisplay').textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')} / 12:30`;
+      if(progress >= 100) { clearInterval(vidInterval); playing=false; document.getElementById('playBtn').textContent='▶'; document.getElementById('ctrlPlay').textContent='▶'; }
+    }, 200);
+  } else { clearInterval(vidInterval); }
+}
+function seekVideo(e) {
+  const rect = e.currentTarget.getBoundingClientRect();
+  progress = ((e.clientX - rect.left) / rect.width) * 100;
+  document.getElementById('vidProgress').style.width = progress + '%';
+}
+function selectVideo(el, idx, title, dur, desc) {
+  document.querySelectorAll('.playlist-item').forEach(i => i.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('videoTitle').textContent = title;
+  document.getElementById('videoMetaTitle').textContent = title;
+  document.getElementById('videoDesc').textContent = desc;
+  if(playing) togglePlay();
+  progress = 0; document.getElementById('vidProgress').style.width='0%';
+  document.getElementById('timeDisplay').textContent = `00:00 / ${dur}`;
+}
+function switchVtab(el, tab) {
+  document.querySelectorAll('.vtab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// ─ KUIS ─
+const kuisData = [
+  { q:"Manfaat utama terapi bekam adalah untuk...", opts:["Mengurangi rasa lapar","Mengeluarkan racun dalam tubuh","Menambah berat badan","Menghilangkan jerawat"], ans:1, fb:"Terapi bekam membantu mengeluarkan racun dan zat-zat berbahaya dalam tubuh melalui proses hisap vakum." },
+  { q:"Alat bekam yang digunakan untuk menciptakan tekanan negatif adalah...", opts:["Jarum Lancet","Alkohol Swab","Pompa Vakum","Kapas Steril"], ans:2, fb:"Pompa vakum digunakan untuk menciptakan tekanan negatif di dalam cup bekam sehingga kulit dapat terhisap." },
+  { q:"Berapa lama cup bekam umumnya dipasang pada tahap pertama bekam basah?", opts:["1-2 menit","3-5 menit","10-15 menit","30 menit"], ans:1, fb:"Pada tahap pertama, cup bekam dipasang selama 3-5 menit untuk mempersiapkan kulit sebelum dilakukan sayatan." },
+  { q:"Titik refleksi di bagian tengah telapak kaki berhubungan dengan organ...", opts:["Kepala","Jantung","Ginjal","Lambung"], ans:2, fb:"Titik tengah telapak kaki berhubungan langsung dengan organ ginjal dalam peta refleksologi kaki." },
+  { q:"Mengapa jarum lancet tidak boleh digunakan ulang?", opts:["Terlalu mahal","Mencegah penularan penyakit","Mudah patah","Tidak efektif"], ans:1, fb:"Jarum lancet adalah alat sekali pakai untuk mencegah penularan infeksi dan penyakit antar pasien." },
+];
+let currentQ = 0, score = 0, answered = false;
+function renderKuis() {
+  currentQ = 0; score = 0; answered = false;
+  showKuisQ();
+}
+function showKuisQ() {
+  if(currentQ >= kuisData.length) { showResult(); return; }
+  const d = kuisData[currentQ]; answered = false;
+  document.getElementById('kuisBadge').textContent = `Soal ${currentQ+1} dari ${kuisData.length}`;
+  document.getElementById('kuisProgressFill').style.width = ((currentQ+1)/kuisData.length*100)+'%';
+  document.getElementById('kuisContent').innerHTML = `
+    <div class="kuis-question">${d.q}</div>
+    <div class="kuis-options">
+      ${d.opts.map((o,i)=>`<div class="kuis-opt" onclick="answerKuis(${i})" id="opt-${i}">
+        <div class="opt-circle" id="circle-${i}">${String.fromCharCode(65+i)}</div>
+        ${o}
+      </div>`).join('')}
+    </div>
+    <div class="feedback-box" id="feedbackBox">
+      <div class="feedback-icon" id="feedbackIcon"></div>
+      <div class="feedback-text"><h4 id="feedbackTitle"></h4><p id="feedbackText"></p></div>
+    </div>
+    <div class="kuis-footer">
+      <button class="btn-next" id="btnNext" onclick="nextKuis()" style="display:none;">${currentQ===kuisData.length-1?'Lihat Hasil 🎉':'Soal Berikutnya →'}</button>
+    </div>`;
+}
+function answerKuis(i) {
+  if(answered) return; answered = true;
+  const d = kuisData[currentQ];
+  const fb = document.getElementById('feedbackBox');
+  if(i === d.ans) {
+    score++;
+    document.getElementById('opt-'+i).classList.add('correct');
+    document.getElementById('circle-'+i).textContent = '✓';
+    fb.className = 'feedback-box show feedback-correct';
+    document.getElementById('feedbackIcon').textContent = '✅';
+    document.getElementById('feedbackTitle').textContent = 'Jawaban Benar!';
+  } else {
+    document.getElementById('opt-'+i).classList.add('wrong');
+    document.getElementById('opt-'+d.ans).classList.add('correct');
+    document.getElementById('circle-'+d.ans).textContent = '✓';
+    fb.className = 'feedback-box show feedback-wrong';
+    document.getElementById('feedbackIcon').textContent = '❌';
+    document.getElementById('feedbackTitle').textContent = 'Jawaban Salah!';
+  }
+  document.getElementById('feedbackText').textContent = d.fb;
+  document.getElementById('btnNext').style.display = 'flex';
+}
+function nextKuis() { currentQ++; showKuisQ(); }
+function showResult() {
+  const pct = Math.round(score/kuisData.length*100);
+  const stars = pct>=90?'⭐⭐⭐⭐⭐':pct>=75?'⭐⭐⭐⭐☆':pct>=60?'⭐⭐⭐☆☆':'⭐⭐☆☆☆';
+  const grade = pct>=90?'Luar Biasa!':pct>=75?'Sangat Baik':pct>=60?'Baik':'Perlu Belajar Lagi';
+  document.getElementById('kuisBadge').textContent = 'Selesai!';
+  document.getElementById('kuisProgressFill').style.width = '100%';
+  updateRekapKuis(pct);
+  document.getElementById('kuisContent').innerHTML = `
+    <div class="kuis-result">
+      <div class="result-circle">
+        <div class="result-score">${pct}</div>
+        <div class="result-label">Nilai Kuis</div>
+      </div>
+      <h3 class="result-grade" style="margin-top:20px;">${grade}</h3>
+      <div class="result-stars">${stars}</div>
+      <p style="color:var(--gray-600);font-size:14px;margin-bottom:8px;">Anda menjawab ${score} dari ${kuisData.length} soal dengan benar</p>
+      <p style="color:var(--gray-400);font-size:13px;margin-bottom:24px;">Nilai kuis ini telah dimasukkan ke dalam penilaian akhir Anda.</p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <button class="btn-retry" onclick="renderKuis()">🔄 Ulangi Kuis</button>
+        <button class="btn-retry" onclick="showPage('evaluasi')" style="background:var(--green-main);color:#fff;border-color:var(--green-main);">📊 Lihat Rekap Nilai Akhir →</button>
+      </div>
+    </div>`;
+}
+
+// ─ FORUM MODAL ─
+function openModal() { document.getElementById('modalOverlay').classList.add('show'); }
+function closeModal() { document.getElementById('modalOverlay').classList.remove('show'); }
+function submitForum() {
+  const inputs = document.querySelectorAll('#modalOverlay input, #modalOverlay textarea');
+  const title = inputs[0].value.trim(); const body = inputs[1].value.trim();
+  if(!title || !body) { alert('Isi judul dan isi diskusi terlebih dahulu.'); return; }
+  const colors = ['fa-1','fa-2','fa-3'];
+  const cl = colors[Math.floor(Math.random()*colors.length)];
+  const el = document.createElement('div'); el.className='forum-thread'; el.innerHTML=`
+    <div class="forum-avatar ${cl}">A</div>
+    <div class="forum-thread-body">
+      <div class="forum-thread-name">Anda</div>
+      <div class="forum-thread-q">${title}</div>
+      <div class="forum-thread-meta"><span>Baru saja</span><span class="forum-reply-count">0 balasan</span></div>
+    </div>`;
+  document.getElementById('forumList').prepend(el);
+  inputs[0].value=''; inputs[1].value='';
+  closeModal();
+}
+
+// Init
+setTimeout(() => { document.getElementById('mainProgress').style.width = '75%'; }, 800);
+</script>
+</body>
+</html>
